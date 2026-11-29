@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recruiter-Led Hiring with AI | Radhika Sood</title>
+<meta name="description" content="How Radhika Sood, talent acquisition leader, designed eleven human-approved AI assists that cut outreach time 30%, raised successful hires 25% and cut time-to-hire 20%.">
+<meta property="og:title" content="Recruiter-Led Hiring with AI | Radhika Sood">
+<meta property="og:description" content="Eleven AI assists, one rule: recruiters decide. 30% faster outreach, 25% more successful hires, 20% faster time to hire.">
+<meta property="og:url" content="https://radhikasoodta.github.io/ai-workflow/">
+<meta property="og:type" content="website">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one swimlane diagram (Recruiter / AI / ATS) as the centerpiece, with problem, guardrails and results as three panels beneath */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1b1f2e; --muted:#5d6478; --line:#c9cedc; --lane:#eef0f6;
+  --accent:#3b5bdb; --ai:#7048e8; --ai-soft:#efeafe; --human:#0b7a5c; --human-soft:#e3f5ee;
+  --ats:#b35c00; --ats-soft:#fdf0e1; --fill:#fff4c2; --fill-fg:#6b5300;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141c; --surface:#1b1e29; --fg:#e8eaf2; --muted:#9aa1b5; --line:#3a3f52; --lane:#181b25;
+  --accent:#7d95ff; --ai:#b39cff; --ai-soft:#2a2242; --human:#4fd1a5; --human-soft:#16302a;
+  --ats:#f0a75a; --ats-soft:#33261a; --fill:#3d3412; --fill-fg:#f3d983; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141c; --surface:#1b1e29; --fg:#e8eaf2; --muted:#9aa1b5; --line:#3a3f52; --lane:#181b25;
+  --accent:#7d95ff; --ai:#b39cff; --ai-soft:#2a2242; --human:#4fd1a5; --human-soft:#16302a;
+  --ats:#f0a75a; --ats-soft:#33261a; --fill:#3d3412; --fill-fg:#f3d983; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1440px;margin:0 auto;padding-block:28px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:1.8rem;line-height:1.2}
+h2{font-size:1.05rem}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);margin:6px 0 0;max-width:75ch}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:1000px;height:auto}
+svg text{font-family:var(--body)}
+.laneBg{fill:var(--lane)} .laneBg.alt{fill:var(--surface)}
+.laneLbl{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em}
+.n-h rect{fill:var(--human-soft);stroke:var(--human);stroke-width:1.5}
+.n-a rect{fill:var(--ai-soft);stroke:var(--ai);stroke-width:1.5}
+.n-t rect{fill:var(--ats-soft);stroke:var(--ats);stroke-width:1.5}
+.n-h .t1{fill:var(--human)} .n-a .t1{fill:var(--ai)} .n-t .t1{fill:var(--ats)}
+.t1{font-weight:700;font-size:12.5px}
+.branch{fill:var(--muted);font-size:10px;font-weight:600}
+.tag{fill:var(--ai);font-size:9.5px;font-weight:700;letter-spacing:.1em}
+.t2{fill:var(--fg);font-size:11px}
+.gate rect{stroke-width:2.5}
+.badge circle{fill:var(--human)} .badge path{stroke:var(--surface);stroke-width:2.4;fill:none}
+.flow{stroke:var(--fg);stroke-width:2;fill:none}
+.loop{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:6 5}
+.loopLbl{fill:var(--accent);font-weight:600;font-size:13px}
+.stepNo{fill:var(--muted);font-size:11px;font-weight:600}
+.arrowHead{fill:var(--fg)} .arrowHeadA{fill:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.panel p{margin:8px 0 0}
+.panel ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.fill{background:var(--fill);color:var(--fill-fg);padding:0 4px;border-radius:3px;font-weight:500}
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.metric{flex:1 1 110px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.metric b{display:block;font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.metric span{font-size:.78rem;color:var(--muted)}
+.close{border:2px dashed var(--accent);border-radius:12px;padding:16px}
+.close p{margin:8px 0 0;max-width:90ch}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.agent{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);min-width:0}
+.agent h3{font-family:var(--display);font-size:.98rem;margin:0 0 4px;color:var(--ai)}
+.agent p{margin:0;font-size:.88rem;color:var(--muted)}
+.sectionHead p{margin:4px 0 0;color:var(--muted)}
+.maptable{overflow-x:auto;margin-top:10px}
+.maptable table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.maptable th{text-align:left;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.maptable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.maptable td:first-child{font-weight:600;width:38%}
+.sub{color:var(--muted);margin:4px 0 0}
+.secHead{margin-bottom:12px}
+.method{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:m}
+.method li{counter-increment:m;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.method li b{font-family:var(--display)}
+.method li b::before{content:counter(m) ". ";color:var(--accent)}
+.method li span{font-size:.86rem;color:var(--muted)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:16px;transition:box-shadow .3s,border-color .3s}
+.acard.hl{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.acard header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.anum{width:30px;height:30px;border-radius:8px;background:var(--ai-soft);color:var(--ai);font-family:var(--display);font-weight:700;display:grid;place-items:center;flex:none}
+.acard h3{font-family:var(--display);margin:0;font-size:1.05rem;color:var(--ai)}
+.when{font-size:.8rem;color:var(--muted)}
+.acard dl{margin:0;display:flex;flex-direction:column;gap:0}
+.acard dl>div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.acard dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+.acard dd{margin:0;font-size:.9rem;min-width:0}
+.acard dd ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.script{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:95ch}
+.n-a{cursor:pointer}
+.n-a:hover rect,.n-a:focus rect{stroke-width:3}
+@media (max-width:520px){.acard dl>div{grid-template-columns:1fr;gap:2px}}
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:14px}
+.bridge>div:not(.arrow){border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);min-width:0}
+.bridge>div:last-child{border-color:var(--accent)}
+.bridge h3{font-family:var(--display);font-size:.95rem;margin:0 0 4px}
+.bridge p{margin:0;font-size:.88rem;color:var(--muted)}
+.bridge .arrow{display:grid;place-items:center;font-size:1.6rem;color:var(--accent)}
+@media (max-width:640px){.bridge{grid-template-columns:1fr}.bridge .arrow{transform:rotate(90deg)}}
+.callout{position:relative;background:var(--surface);border:2px solid var(--ai);border-radius:12px;padding:16px 18px;margin-top:4px}
+.callout::before{content:"";position:absolute;top:-11px;left:var(--px,80px);width:18px;height:18px;background:var(--surface);border-left:2px solid var(--ai);border-top:2px solid var(--ai);transform:rotate(45deg);transition:left .25s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:600 .8rem var(--body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--surface)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.coHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.coHead h3{font-family:var(--display);font-size:1.2rem;margin:0;color:var(--ai)}
+.trigger{font-size:.85rem;font-weight:600;color:var(--accent)}
+.coGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 24px}
+.coGrid>div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.coGrid dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+.coGrid dd{margin:0;font-size:.9rem;min-width:0}
+.coGrid dd ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.n-a.sel rect{stroke-width:3.5;fill:var(--surface)}
+.n-a:focus{outline:none}
+.n-a:focus-visible rect{stroke:var(--accent);stroke-width:3.5}
+.diagramHint{font-size:.82rem;color:var(--muted);margin:0}
+@media (max-width:520px){.coGrid>div{grid-template-columns:1fr;gap:2px}}
+.parts{display:flex;flex-direction:column;gap:14px}
+.part{display:flex;flex-direction:column;gap:6px}
+.partHead{font-family:var(--display);font-weight:700;font-size:1rem}
+.callout.nopoint::before{display:none}
+.decl{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4 4}
+.arrowHeadM{fill:var(--muted)}
+.foot a{color:var(--accent);font-weight:600}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:.85rem;color:var(--muted)}
+.callout.closed{border:1px solid var(--line);padding-block:12px 6px}
+.callout.closed::before{display:none}
+.callout.closed .chips{margin-bottom:6px}
+.coHead{position:relative;padding-right:84px}
+.coClose{position:absolute;top:0;right:0;font:600 .8rem var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+.coClose:hover{color:var(--fg)}
+.coClose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.why{margin-top:12px;border-left:3px solid var(--accent);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem;max-width:95ch}
+.coGrid>div.own{background:var(--human-soft);border-radius:6px;padding-left:8px;padding-right:8px}
+.coGrid>div.own dt,.coGrid>div.own dd{color:var(--human);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Radhika Sood · Talent Acquisition Leader · 18+ years in talent acquisition · Rancho Cucamonga / Southern California</div>
+    <h1>Recruiters Lead, AI Assists</h1>
+    <p class="lede">What I built and how. Great hiring is still a human craft: judgment, relationships, advice and closing. I designed eleven AI assistants with Claude, ChatGPT and Zoom AI Companion to take the repetitive prep work off recruiters' plates, so they spend more of their day with candidates and hiring managers. Recruiters run every intake, finalize every scorecard with the hiring manager, choose every candidate and own every conversation. AI drafts, summarizes and organizes. Recruiters decide, connect and close.</p>
+  </header>
+
+  <div class="grid3">
+    <section class="panel"><h2>The problem</h2>
+      <p>We doubled from about 70 to 145 employees with a lean recruiting team. Recruiters re-typed information between tools, debrief notes lived in scattered docs, and leadership waited on manual reports.</p></section>
+    <section class="panel"><h2>Guardrails</h2>
+      <ul>
+        <li>A person approves every AI output before a candidate or leader sees it</li>
+        <li>Candidate data and access controls kept audit ready through our SOC 2 security review</li>
+        <li>Same criteria for every candidate, AI scores checked against hiring-manager decisions</li>
+        <li>Automate only the steps where it saves real recruiter time</li>
+      </ul></section>
+    <section class="panel"><h2>Results</h2>
+      <div class="metrics">
+        <div class="metric"><b>30%</b><span>faster outreach</span></div>
+        <div class="metric"><b>25%</b><span>more successful hires</span></div>
+        <div class="metric"><b>20%</b><span>faster time to hire</span></div>
+        <div class="metric"><b>70 → 145</b><span>headcount growth</span></div>
+      </div></section>
+  </div>
+
+  <div class="parts">
+    <div class="part"><div class="partHead">Part 1 · Define and source</div>
+      <div class="diagram" role="img" aria-label="Part 1 swimlane: recruiter leads intake session; AI turns the call into a one-line brief, 5 must-haves and 5 to 7 test profiles; recruiter and hiring manager calibrate and finalize the scorecard, refining the brief; scorecard entered in Greenhouse; AI writes LinkedIn Boolean and Google X-ray strings and a job post draft; recruiter reviews and posts; talent pool from ATS, LinkedIn Recruiter queue and applicants; AI ranks candidates by fit; recruiter shortlists the top 30; AI drafts custom outreach for the first 30; recruiter personalizes and sends">
+      <svg viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHead" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadA" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahM1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadM" d="M0,0 L10,5 L0,10 z"/></marker>
+    </defs>
+    <rect class="laneBg" x="0" y="60" width="1500" height="140"/>
+    <rect class="laneBg alt" x="0" y="200" width="1500" height="140"/>
+    <rect class="laneBg" x="0" y="340" width="1500" height="140"/>
+    <text class="laneLbl" fill="var(--human)" transform="translate(34,130) rotate(-90)" text-anchor="middle">RECRUITERS</text>
+    <text class="laneLbl" fill="var(--ai)" transform="translate(34,270) rotate(-90)" text-anchor="middle">AI ASSIST</text>
+    <text class="laneLbl" fill="var(--ats)" transform="translate(34,410) rotate(-90)" text-anchor="middle">SYSTEMS</text>
+    <line x1="56" y1="60" x2="56" y2="480" stroke="var(--line)"/>
+    <g class="badge"><circle cx="80" cy="30" r="9"/><path d="M75,30 l3.5,3.5 l6,-7"/></g>
+    <text class="t2" x="96" y="34" fill="var(--muted)">Recruiter decision</text>
+    <line class="decl" x1="230" y1="30" x2="262" y2="30"/><text class="t2" x="270" y="34" fill="var(--muted)">Not selected, feedback or data feed</text>
+    <path class="decl" d="M322,167 V212 H250 V226" marker-end="url(#ahM1)"/>
+    <text class="branch" x="296" y="206" text-anchor="middle">refine</text>
+    <text class="branch" x="1298" y="78" text-anchor="middle">continues in Part 2</text>
+    <text class="branch" x="818" y="362" text-anchor="end">job posts to boards</text>
+    <path class="flow" d="M118,167 V270 H178" marker-end="url(#ah1)"/><path class="flow" d="M292,270 H354 V171" marker-end="url(#ah1)"/><path class="flow" d="M410,130 H472 V369" marker-end="url(#ah1)"/><path class="flow" d="M528,410 H590 V314" marker-end="url(#ah1)"/><path class="flow" d="M646,270 H708 V171" marker-end="url(#ah1)"/><path class="flow" d="M764,130 H826 V369" marker-end="url(#ah1)"/><path class="flow" d="M882,410 H944 V314" marker-end="url(#ah1)"/><path class="flow" d="M1000,270 H1062 V171" marker-end="url(#ah1)"/><path class="flow" d="M1118,130 H1180 V226" marker-end="url(#ah1)"/><path class="flow" d="M1236,270 H1298 V171" marker-end="url(#ah1)"/>
+    <g class="n-h"><rect x="62.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="118" y="120" text-anchor="middle">Intake session</text><text class="t2" x="118" y="136" text-anchor="middle">Recruiter leads</text><text class="t2" x="118" y="150" text-anchor="middle">with hiring manager</text></g><g class="n-a" data-agent="brief" tabindex="0" role="button" aria-label="Show Intake brief details"><rect x="180.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="236" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="236" y="266" text-anchor="middle">Intake brief</text><text class="t2" x="236" y="282" text-anchor="middle">Brief, 5 must-haves,</text><text class="t2" x="236" y="296" text-anchor="middle">5-7 test profiles</text></g><g class="n-h gate"><rect x="298.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="354" y="120" text-anchor="middle">Calibrate</text><text class="t2" x="354" y="136" text-anchor="middle">Recruiter and HM</text><text class="t2" x="354" y="150" text-anchor="middle">finalize scorecard</text></g><g class="badge"><circle cx="406.0" cy="97.0" r="11"/><path d="M400.0,97.0 l4,4 l7,-8"/></g><g class="n-t"><rect x="416.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="472" y="400" text-anchor="middle">Greenhouse</text><text class="t2" x="472" y="416" text-anchor="middle">Scorecard</text><text class="t2" x="472" y="430" text-anchor="middle">entered in ATS</text></g><g class="n-a" data-agent="search" tabindex="0" role="button" aria-label="Show Search strings details"><rect x="534.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="590" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="590" y="266" text-anchor="middle">Search strings</text><text class="t2" x="590" y="282" text-anchor="middle">Boolean, X-ray,</text><text class="t2" x="590" y="296" text-anchor="middle">job post draft</text></g><g class="n-h gate"><rect x="652.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="708" y="120" text-anchor="middle">Review, post</text><text class="t2" x="708" y="136" text-anchor="middle">Recruiter edits</text><text class="t2" x="708" y="150" text-anchor="middle">and approves</text></g><g class="badge"><circle cx="760.0" cy="97.0" r="11"/><path d="M754.0,97.0 l4,4 l7,-8"/></g><g class="n-t"><rect x="770.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="826" y="400" text-anchor="middle">Talent pool</text><text class="t2" x="826" y="416" text-anchor="middle">ATS, LinkedIn</text><text class="t2" x="826" y="430" text-anchor="middle">queue, applicants</text></g><g class="n-a" data-agent="rank" tabindex="0" role="button" aria-label="Show Rank candidates details"><rect x="888.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="944" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="944" y="266" text-anchor="middle">Rank candidates</text><text class="t2" x="944" y="282" text-anchor="middle">Sorted by fit</text><text class="t2" x="944" y="296" text-anchor="middle">to must-haves</text></g><g class="n-h gate"><rect x="1006.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="1062" y="120" text-anchor="middle">Shortlist</text><text class="t2" x="1062" y="136" text-anchor="middle">Recruiter picks</text><text class="t2" x="1062" y="150" text-anchor="middle">top 30</text></g><g class="badge"><circle cx="1114.0" cy="97.0" r="11"/><path d="M1108.0,97.0 l4,4 l7,-8"/></g><g class="n-a" data-agent="outreach" tabindex="0" role="button" aria-label="Show Outreach drafts details"><rect x="1124.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="1180" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="1180" y="266" text-anchor="middle">Outreach drafts</text><text class="t2" x="1180" y="282" text-anchor="middle">Custom messages</text><text class="t2" x="1180" y="296" text-anchor="middle">for first 30</text></g><g class="n-h gate"><rect x="1242.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="1298" y="120" text-anchor="middle">Personalize</text><text class="t2" x="1298" y="136" text-anchor="middle">Recruiter edits</text><text class="t2" x="1298" y="150" text-anchor="middle">and sends</text></g><g class="badge"><circle cx="1350.0" cy="97.0" r="11"/><path d="M1344.0,97.0 l4,4 l7,-8"/></g>
+  </svg>
+      </div></div>
+    <div class="part"><div class="partHead">Part 2 · Screen and select</div>
+      <div class="diagram" role="img" aria-label="Part 2 swimlane: interested candidates; AI suggests a screening guide; recruiter screens on Zoom; AI summarizes the Zoom transcript for the hiring manager; recruiter and hiring manager advance the candidate to Zoom panels; AI consolidates all panel feedback into a final-round brief for leadership; leaders review it and meet the candidate; recruiter, hiring manager and leaders decide; not-selected candidates get AI-drafted decline notes that recruiters personalize">
+      <svg viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHead" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadA" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahM2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadM" d="M0,0 L10,5 L0,10 z"/></marker>
+    </defs>
+    <rect class="laneBg" x="0" y="60" width="1500" height="140"/>
+    <rect class="laneBg alt" x="0" y="200" width="1500" height="140"/>
+    <rect class="laneBg" x="0" y="340" width="1500" height="140"/>
+    <text class="laneLbl" fill="var(--human)" transform="translate(26,130) rotate(-90)" text-anchor="middle" style="font-size:12px">RECRUITERS</text><text class="laneLbl" fill="var(--human)" transform="translate(44,130) rotate(-90)" text-anchor="middle" style="font-size:12px">&amp; LEADERS</text>
+    <text class="laneLbl" fill="var(--ai)" transform="translate(34,270) rotate(-90)" text-anchor="middle">AI ASSIST</text>
+    <text class="laneLbl" fill="var(--ats)" transform="translate(34,410) rotate(-90)" text-anchor="middle">SYSTEMS</text>
+    <line x1="56" y1="60" x2="56" y2="480" stroke="var(--line)"/>
+    <g class="badge"><circle cx="80" cy="30" r="9"/><path d="M75,30 l3.5,3.5 l6,-7"/></g>
+    <text class="t2" x="96" y="34" fill="var(--muted)">Human decision</text>
+    <line class="decl" x1="210" y1="30" x2="242" y2="30"/><text class="t2" x="250" y="34" fill="var(--muted)">Not selected, feedback or data feed</text>
+    <text class="branch" x="1062" y="78" text-anchor="middle">hire: continues in Part 3</text>
+    <path class="decl" d="M330,167 V468"/><path class="decl" d="M560,167 V468"/><path class="decl" d="M1084,167 V468"/>
+    <path class="decl" d="M330,468 H1180 V314" marker-end="url(#ahM2)"/>
+    <text class="branch" x="755" y="494" text-anchor="middle">Not selected at screen, hiring manager review or final decision</text>
+    <path class="flow" d="M174,410 H236 V314" marker-end="url(#ah2)"/><path class="flow" d="M292,270 H354 V171" marker-end="url(#ah2)"/><path class="flow" d="M410,130 H472 V226" marker-end="url(#ah2)"/><path class="flow" d="M528,270 H590 V171" marker-end="url(#ah2)"/><path class="flow" d="M646,130 H708 V369" marker-end="url(#ah2)"/><path class="flow" d="M764,410 H826 V314" marker-end="url(#ah2)"/><path class="flow" d="M882,270 H944 V171" marker-end="url(#ah2)"/><path class="flow" d="M1000,130 H1004" marker-end="url(#ah2)"/><path class="flow" d="M1236,270 H1298 V171" marker-end="url(#ah2)"/>
+    <g class="n-t"><rect x="62.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="118" y="400" text-anchor="middle">Interested</text><text class="t2" x="118" y="416" text-anchor="middle">Replies and</text><text class="t2" x="118" y="430" text-anchor="middle">applicants</text></g><g class="n-a" data-agent="screen" tabindex="0" role="button" aria-label="Show Screening guide details"><rect x="180.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="236" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="236" y="266" text-anchor="middle">Screening guide</text><text class="t2" x="236" y="282" text-anchor="middle">Questions and</text><text class="t2" x="236" y="296" text-anchor="middle">experience match</text></g><g class="n-h gate"><rect x="298.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="354" y="120" text-anchor="middle">Recruiter screen</text><text class="t2" x="354" y="136" text-anchor="middle">Conversation</text><text class="t2" x="354" y="150" text-anchor="middle">on Zoom</text></g><g class="badge"><circle cx="406.0" cy="97.0" r="11"/><path d="M400.0,97.0 l4,4 l7,-8"/></g><g class="n-a" data-agent="notes" tabindex="0" role="button" aria-label="Show Screen summary details"><rect x="416.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="472" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="472" y="266" text-anchor="middle">Screen summary</text><text class="t2" x="472" y="282" text-anchor="middle">Zoom transcript</text><text class="t2" x="472" y="296" text-anchor="middle">summarized</text></g><g class="n-h gate"><rect x="534.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="590" y="120" text-anchor="middle">HM review</text><text class="t2" x="590" y="136" text-anchor="middle">Recruiter and HM</text><text class="t2" x="590" y="150" text-anchor="middle">advance to panel</text></g><g class="badge"><circle cx="642.0" cy="97.0" r="11"/><path d="M636.0,97.0 l4,4 l7,-8"/></g><g class="n-t"><rect x="652.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="708" y="400" text-anchor="middle">Zoom panels</text><text class="t2" x="708" y="416" text-anchor="middle">All interviews</text><text class="t2" x="708" y="430" text-anchor="middle">on Zoom</text></g><g class="n-a" data-agent="dossier" tabindex="0" role="button" aria-label="Show final-round brief details"><rect x="770.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="826" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="826" y="266" text-anchor="middle">Final-round brief</text><text class="t2" x="826" y="282" text-anchor="middle">Panel feedback,</text><text class="t2" x="826" y="296" text-anchor="middle">scores, rationale</text></g><g class="n-h gate"><rect x="888.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="944" y="120" text-anchor="middle">Leaders meet</text><text class="t2" x="944" y="136" text-anchor="middle">Review brief,</text><text class="t2" x="944" y="150" text-anchor="middle">meets candidate</text></g><g class="badge"><circle cx="996.0" cy="97.0" r="11"/><path d="M990.0,97.0 l4,4 l7,-8"/></g><g class="n-h gate"><rect x="1006.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="1062" y="120" text-anchor="middle">Decide</text><text class="t2" x="1062" y="136" text-anchor="middle">Recruiter, HM</text><text class="t2" x="1062" y="150" text-anchor="middle">and leaders</text></g><g class="badge"><circle cx="1114.0" cy="97.0" r="11"/><path d="M1108.0,97.0 l4,4 l7,-8"/></g><g class="n-a" data-agent="updates" tabindex="0" role="button" aria-label="Show Declines details"><rect x="1124.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="1180" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="1180" y="266" text-anchor="middle">Declines</text><text class="t2" x="1180" y="282" text-anchor="middle">Decline note</text><text class="t2" x="1180" y="296" text-anchor="middle">drafts</text></g><g class="n-h gate"><rect x="1242.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="1298" y="120" text-anchor="middle">Personal touch</text><text class="t2" x="1298" y="136" text-anchor="middle">Calls finalists,</text><text class="t2" x="1298" y="150" text-anchor="middle">sends notes</text></g><g class="badge"><circle cx="1350.0" cy="97.0" r="11"/><path d="M1344.0,97.0 l4,4 l7,-8"/></g>
+  </svg>
+      </div></div>
+    <div class="part"><div class="partHead">Part 3 · Offer, onboard and report</div>
+      <div class="diagram" role="img" aria-label="Part 3 swimlane: hire decision; AI sends the offer packet to leadership approvers; they approve or decline; AI alerts the recruiter the offer is good to go; recruiter discusses final compensation with the candidate; ATS sends the formal offer; on acceptance AI updates the dashboard, notifies points of contact of the start date and routes the equipment request for approval; it is approved; tools and platforms ready for day one; funnel data feeds AI reporting and recruiters advise leaders">
+      <svg viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHead" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahA3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadA" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahM3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowHeadM" d="M0,0 L10,5 L0,10 z"/></marker>
+    </defs>
+    <rect class="laneBg" x="0" y="60" width="1500" height="140"/>
+    <rect class="laneBg alt" x="0" y="200" width="1500" height="140"/>
+    <rect class="laneBg" x="0" y="340" width="1500" height="140"/>
+    <text class="laneLbl" fill="var(--human)" transform="translate(26,130) rotate(-90)" text-anchor="middle" style="font-size:12px">RECRUITERS</text><text class="laneLbl" fill="var(--human)" transform="translate(44,130) rotate(-90)" text-anchor="middle" style="font-size:12px">&amp; LEADERS</text>
+    <text class="laneLbl" fill="var(--ai)" transform="translate(34,270) rotate(-90)" text-anchor="middle">AI ASSIST</text>
+    <text class="laneLbl" fill="var(--ats)" transform="translate(34,410) rotate(-90)" text-anchor="middle">SYSTEMS</text>
+    <line x1="56" y1="60" x2="56" y2="480" stroke="var(--line)"/>
+    <g class="badge"><circle cx="80" cy="30" r="9"/><path d="M75,30 l3.5,3.5 l6,-7"/></g>
+    <text class="t2" x="96" y="34" fill="var(--muted)">Human decision</text>
+    <line class="decl" x1="210" y1="30" x2="242" y2="30"/><text class="t2" x="250" y="34" fill="var(--muted)">Not selected, feedback or data feed</text>
+    <path class="loop" d="M1416,93 V48 H84" marker-end="url(#ahA3)"/>
+    <text class="loopLbl" x="760" y="40" text-anchor="middle">Insights flow back to the next intake session in Part 1 and tune every AI assist</text>
+    <path class="decl" d="M856,310 V462 H1180 V451" marker-end="url(#ahM3)"/>
+    <text class="branch" x="1020" y="476" text-anchor="middle">offer accepted: dashboard updated</text>
+    <path class="flow" d="M118,167 V270 H178" marker-end="url(#ah3)"/><path class="flow" d="M292,270 H354 V171" marker-end="url(#ah3)"/><path class="flow" d="M410,130 H472 V226" marker-end="url(#ah3)"/><path class="flow" d="M528,270 H590 V171" marker-end="url(#ah3)"/><path class="flow" d="M646,130 H708 V369" marker-end="url(#ah3)"/><path class="flow" d="M764,410 H826 V314" marker-end="url(#ah3)"/><path class="flow" d="M882,270 H944 V171" marker-end="url(#ah3)"/><path class="flow" d="M1000,130 H1062 V369" marker-end="url(#ah3)"/><path class="flow" d="M1236,410 H1298 V314" marker-end="url(#ah3)"/><path class="flow" d="M1354,270 H1416 V171" marker-end="url(#ah3)"/>
+    <g class="n-h gate"><rect x="62.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="118" y="120" text-anchor="middle">Hire decision</text><text class="t2" x="118" y="136" text-anchor="middle">From Part 2</text></g><g class="badge"><circle cx="170.0" cy="97.0" r="11"/><path d="M164.0,97.0 l4,4 l7,-8"/></g><g class="n-a" data-agent="approval" tabindex="0" role="button" aria-label="Show Offer approval details"><rect x="180.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="236" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="236" y="266" text-anchor="middle">Offer approval</text><text class="t2" x="236" y="282" text-anchor="middle">Offer packet to</text><text class="t2" x="236" y="296" text-anchor="middle">approvers</text></g><g class="n-h gate"><rect x="298.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="354" y="120" text-anchor="middle">Approvers</text><text class="t2" x="354" y="136" text-anchor="middle">Approve or</text><text class="t2" x="354" y="150" text-anchor="middle">decline offer</text></g><g class="badge"><circle cx="406.0" cy="97.0" r="11"/><path d="M400.0,97.0 l4,4 l7,-8"/></g><g class="n-a" data-agent="approval" tabindex="0" role="button" aria-label="Show Approval alert details"><rect x="416.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="472" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="472" y="266" text-anchor="middle">Approval alert</text><text class="t2" x="472" y="282" text-anchor="middle">Tells recruiter</text><text class="t2" x="472" y="296" text-anchor="middle">good to go</text></g><g class="n-h gate"><rect x="534.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="590" y="120" text-anchor="middle">Verbal offer</text><text class="t2" x="590" y="136" text-anchor="middle">Recruiter talks</text><text class="t2" x="590" y="150" text-anchor="middle">final comp</text></g><g class="badge"><circle cx="642.0" cy="97.0" r="11"/><path d="M636.0,97.0 l4,4 l7,-8"/></g><g class="n-t"><rect x="652.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="708" y="400" text-anchor="middle">Formal offer</text><text class="t2" x="708" y="416" text-anchor="middle">Sent from ATS,</text><text class="t2" x="708" y="430" text-anchor="middle">e-signed</text></g><g class="n-a" data-agent="onboard" tabindex="0" role="button" aria-label="Show Onboarding prep details"><rect x="770.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="826" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="826" y="266" text-anchor="middle">Onboarding prep</text><text class="t2" x="826" y="282" text-anchor="middle">Dashboard, IT,</text><text class="t2" x="826" y="296" text-anchor="middle">equipment request</text></g><g class="n-h gate"><rect x="888.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="944" y="120" text-anchor="middle">Equipment OK</text><text class="t2" x="944" y="136" text-anchor="middle">Approved for</text><text class="t2" x="944" y="150" text-anchor="middle">day one</text></g><g class="badge"><circle cx="996.0" cy="97.0" r="11"/><path d="M990.0,97.0 l4,4 l7,-8"/></g><g class="n-t"><rect x="1006.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="1062" y="400" text-anchor="middle">Day-one access</text><text class="t2" x="1062" y="416" text-anchor="middle">Tools and</text><text class="t2" x="1062" y="430" text-anchor="middle">platforms ready</text></g><g class="n-t"><rect x="1124.0" y="373.0" width="112" height="74" rx="10"/><text class="t1" x="1180" y="400" text-anchor="middle">Funnel data</text><text class="t2" x="1180" y="416" text-anchor="middle">Every ATS stage</text></g><g class="n-a" data-agent="reporting" tabindex="0" role="button" aria-label="Show Reporting details"><rect x="1242.0" y="230.0" width="112" height="80" rx="10"/><text class="tag" x="1298" y="248" text-anchor="middle">AI ASSIST</text><text class="t1" x="1298" y="266" text-anchor="middle">Reporting</text><text class="t2" x="1298" y="282" text-anchor="middle">Dashboards and</text><text class="t2" x="1298" y="296" text-anchor="middle">summaries</text></g><g class="n-h"><rect x="1360.0" y="93.0" width="112" height="74" rx="10"/><text class="t1" x="1416" y="120" text-anchor="middle">Advise leaders</text><text class="t2" x="1416" y="136" text-anchor="middle">Insights into</text><text class="t2" x="1416" y="150" text-anchor="middle">next intake</text></g>
+  </svg>
+      </div></div>
+    <p class="diagramHint">Select any AI assist step in the diagram, or a name below, to open its details. They close again when you move away.</p>
+  </div>
+  <div class="callout closed" id="callout" aria-live="polite">
+      <div class="chips" role="group" aria-label="Choose an agent"><button class="chip" type="button" id="chip-brief" data-agent="brief" aria-pressed="false">Intake brief</button><button class="chip" type="button" id="chip-search" data-agent="search" aria-pressed="false">Search strings and job post</button><button class="chip" type="button" id="chip-rank" data-agent="rank" aria-pressed="false">Candidate ranking</button><button class="chip" type="button" id="chip-outreach" data-agent="outreach" aria-pressed="false">Outreach drafts</button><button class="chip" type="button" id="chip-screen" data-agent="screen" aria-pressed="false">Screening guide</button><button class="chip" type="button" id="chip-notes" data-agent="notes" aria-pressed="false">Screen summary</button><button class="chip" type="button" id="chip-dossier" data-agent="dossier" aria-pressed="false">Final-round brief</button><button class="chip" type="button" id="chip-updates" data-agent="updates" aria-pressed="false">Candidate updates</button><button class="chip" type="button" id="chip-approval" data-agent="approval" aria-pressed="false">Offer approval</button><button class="chip" type="button" id="chip-onboard" data-agent="onboard" aria-pressed="false">Onboarding prep</button><button class="chip" type="button" id="chip-reporting" data-agent="reporting" aria-pressed="false">Reporting</button></div>
+      <div id="coBody" hidden>
+      <div class="coHead"><button class="coClose" type="button" id="coClose" aria-label="Close details">Close ✕</button><h3 id="co-name">Intake brief assist</h3><span class="trigger" id="co-trigger">Trigger: Starts when the recruiter finishes the intake call with the hiring manager</span></div>
+      <dl class="coGrid">
+        <div class="own"><dt>Recruiter owns</dt><dd id="co-human">Leads the intake conversation, challenges the must-haves, and reviews the test profiles with the hiring manager until the brief is right</dd></div>
+        <div><dt>AI prepares from</dt><dd id="co-inputs">Intake call notes or the Zoom AI Companion summary, the job description draft and the leveling guide</dd></div>
+        <div><dt>Criteria</dt><dd id="co-criteria"><ul><li>Turn the call into a one-line brief and 5 true must-haves</li><li>Pick 5 to 7 real test profiles that match the brief</li><li>Refine the brief from the hiring manager's feedback on each profile</li></ul></dd></div>
+        <div><dt>AI drafts</dt><dd id="co-output">One-line brief, 5 must-haves and 5 to 7 calibration profiles for the recruiter and hiring manager to review</dd></div>
+        <div><dt>Guardrails</dt><dd id="co-guard"><ul><li>Must-haves are job-related only</li><li>The hiring manager signs off before anything is used</li><li>Test profiles are for calibration, not outreach</li></ul></dd></div>
+        <div><dt>Built and set up</dt><dd id="co-built">I designed the brief template and prompts; a Zapier automation built with an engineer calls the Claude API</dd></div>
+        <div><dt>Measured by</dt><dd id="co-meas">Faster hiring manager alignment and fewer re-briefs</dd></div>
+      </dl>
+      </div>
+    </div>
+
+  <section class="panel">
+    <h2>Where recruiters spend the time AI gives back</h2>
+    <p class="sub">AI took on the drafting, note-taking and data wrangling. That freed my team for the work only people can do well.</p>
+    <ol class="method humanwork">
+      <li><b>Hiring manager partnership</b><span>Deeper intake conversations, honest market advice and pushing back when a profile or timeline is off</span></li>
+      <li><b>Candidate relationships</b><span>Real conversations about motivation and career goals, and staying close from first call to start date</span></li>
+      <li><b>Judgment calls</b><span>Spotting potential beyond keywords, weighing trade-offs and making every advance, decline and offer decision</span></li>
+      <li><b>Closing</b><span>Understanding what matters to each candidate and negotiating offers that work for both sides</span></li>
+      <li><b>Candidate care</b><span>Personal calls to finalists, timely updates and feedback, so every candidate feels respected</span></li>
+      <li><b>Fairness and trust</b><span>Owning inclusive practices and checking AI output for bias, so technology never makes the final call</span></li>
+    </ol>
+    <div class="why"><b>The principle:</b> AI assists, recruiters lead. Every candidate-facing message, decision and relationship stays with a person. The result was faster outreach (30%), more successful hires (25%) and a team that spent its time on people, not paperwork.</div>
+  </section>
+
+  <section class="panel">
+    <h2>How every AI assist was built</h2>
+    <p class="sub">I designed and rolled out all eleven with the same six-step pattern. As owner of our recruiting systems, I worked with an engineer to connect each AI assist through Zapier, a low-code automation tool, so systems hand data to the AI assists and AI assists write results back automatically.</p>
+    <ol class="method">
+      <li><b>Instructions</b><span>Role, rules, output format and what the assist must never do, versioned in the company Claude and ChatGPT workspaces</span></li>
+      <li><b>Knowledge</b><span>Job descriptions, rubrics, templates, voice guide and strong past examples</span></li>
+      <li><b>Trigger</b><span>An ATS stage change, a finished Zoom call or a schedule starts the assist automatically</span></li>
+      <li><b>Write back</b><span>Results land in the ATS, Gem or dashboards in a fixed format, with no copy and paste</span></li>
+      <li><b>Recruiter decides</b><span>The recruiter reviews, edits and makes the call before anything reaches a candidate or leader</span></li>
+      <li><b>Tune</b><span>Overrides and misses become new rules, tested on past cases before rollout</span></li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>How the AI assists learn</h2>
+    <p class="sub">The AI assists are not self-learning, by design. The underlying models never retrain on our hiring data. They improve through a controlled feedback loop that I run, so every change is deliberate, tested and explainable.</p>
+    <ol class="method">
+      <li><b>Capture</b><span>Every approval records edits, overrides and outcomes automatically: rewritten drafts, advanced or rejected candidates, reply rates, stage pass-through and hires</span></li>
+      <li><b>Review</b><span>Each week I look for patterns, such as hiring managers rejecting candidates the screening assist rated highly on a skill</span></li>
+      <li><b>Update</b><span>I adjust the assist's rules, swap in the best real results as examples, and recalibrate scorecards that don't predict success</span></li>
+      <li><b>Test</b><span>The updated assist runs against past roles and is compared with what actually happened before release</span></li>
+      <li><b>Version</b><span>Every change is logged with its reason, so any decision can be explained and rolled back</span></li>
+    </ol>
+    <div class="why"><b>Why not self-learning?</b> In hiring, an assist that rewrites its own criteria can drift into bias without anyone noticing, and leaves no record of why it changed. Keeping a person in the learning loop keeps the AI assists fair, auditable and compliant.</div>
+  </section>
+
+  <section class="panel">
+    <h2>How the AI assists went from pilot to production</h2>
+    <p class="sub">Each AI assist went live in our recruiting team's daily workflow with an owner, testing, security sign-off and change control. I owned every stage.</p>
+    <ol class="method">
+      <li><b>Pilot</b><span>Turned on for a few live roles with one recruiter, side by side with the manual process</span></li>
+      <li><b>Test on past cases</b><span>Ran it on closed roles and compared to what hiring managers decided; fixed rules until it matched</span></li>
+      <li><b>Security sign-off</b><span>SOC 2 security review: what data each AI assist sees, company workspaces only, Zoom AI Companion settings</span></li>
+      <li><b>Launch</b><span>Zapier automations switched on for all roles, with a one-page guide and team training</span></li>
+      <li><b>Monitor</b><span>Zapier run history checked weekly with the engineer for failures, overrides tracked, funnel metrics watched on the dashboards</span></li>
+      <li><b>Change control</b><span>Versioned instructions with a change log; every update tested on past cases first</span></li>
+    </ol>
+    <div class="bridge">
+      <div><h3>Production today (Zapier, built with an engineer)</h3><p>Zapier automations I designed and built with an engineer connect Greenhouse, Gem and Zoom to the Claude and ChatGPT APIs. Events trigger AI assists, results write back, people approve.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><h3>Where I would take it next</h3><p>The same AI assists connected directly to the ATS and HRIS and running on cloud infrastructure, with logging, automated tests and the same human approvals, built with engineering.</p></div>
+    </div>
+  </section>
+  <footer class="foot"><span>Radhika Sood · 18+ years in talent acquisition · radstan@gmail.com</span><span><a href="https://radhikasoodta.github.io/">Portfolio: radhikasoodta.github.io</a> · <a href="https://radhikasoodta.github.io/Radhika_Sood_Resume.pdf">Resume (PDF)</a></span></footer>
+</div>
+
+<script>
+(function(){
+  var D={"brief": {"name": "Intake brief assist", "trigger": "Starts when the recruiter finishes the intake call with the hiring manager", "human": "Leads the intake conversation, challenges the must-haves, and reviews the test profiles with the hiring manager until the brief is right", "inputs": "Intake call notes or the Zoom AI Companion summary, the job description draft and the leveling guide", "criteria": ["Turn the call into a one-line brief and 5 true must-haves", "Pick 5 to 7 real test profiles that match the brief", "Refine the brief from the hiring manager's feedback on each profile"], "output": "One-line brief, 5 must-haves and 5 to 7 calibration profiles for the recruiter and hiring manager to review", "guard": ["Must-haves are job-related only", "The hiring manager signs off before anything is used", "Test profiles are for calibration, not outreach"], "built": "I designed the brief template and prompts; a Zapier automation built with an engineer calls the Claude API", "meas": "Faster hiring manager alignment and fewer re-briefs"}, "search": {"name": "Search strings and job post assist", "trigger": "Starts when the final scorecard is saved in Greenhouse", "human": "Chooses the channels, adds their own network and referral instincts, and edits the strings and job post before anything goes live", "inputs": "Final brief, the 5 must-haves, target companies and the pay band", "criteria": ["Write LinkedIn Boolean and Google X-ray strings from the must-haves", "Include adjacent titles and skills to widen the pool fairly", "Draft an inclusive job post in the team's voice, with the pay range where required"], "output": "Ready-to-run search strings and a draft job post; once approved, the job posts to the careers site, LinkedIn and Indeed", "guard": ["Nothing posts until the recruiter approves", "No age, gender or school-as-proxy terms in any string", "Pay transparency checked for each location"], "built": "I designed the prompts and templates; a Zapier automation built with an engineer calls the Claude API", "meas": "Time from intake to first qualified slate"}, "rank": {"name": "Candidate ranking assist", "trigger": "Runs when new candidates land in Greenhouse or the LinkedIn Recruiter queue", "human": "Reviews the ranked list, looks past keywords for potential, and decides who makes the shortlist", "inputs": "New and past candidates in Greenhouse, applicants and LinkedIn Recruiter matches, compared against the 5 must-haves", "criteria": ["Sort and rank candidates by fit to the must-haves, with evidence shown", "Resurface strong past applicants already in the ATS", "Flag referrals and strong runners-up from earlier searches"], "output": "Ranked candidate list with a short fit reason for each, ready for the recruiter's shortlist", "guard": ["Ranking is a starting point; the recruiter makes every call", "No protected characteristics or proxies used", "Spot-checked against hiring manager decisions for bias"], "built": "I designed the ranking criteria around our scorecards; a Zapier automation built with an engineer calls the Claude API", "meas": "Shortlist acceptance by hiring managers"}, "outreach": {"name": "Outreach drafts assist", "trigger": "Starts when the recruiter approves the top 30 shortlisted candidates", "human": "Shortlists against the scorecard, then personalizes and sends every message and owns the relationship from the first reply", "inputs": "Each shortlisted candidate's profile, the job criteria and the scorecard agreed with the hiring manager", "criteria": ["Connect each candidate's real experience to the must-haves", "Reference one genuine detail from their background", "Short, warm and one clear ask, with suggested follow-ups"], "output": "Customized first messages and follow-ups for the first 30 shortlisted candidates, for the recruiter to edit and send", "guard": ["Drafts only; the recruiter writes the final message", "Never overstates pay, title or scope", "No invented candidate details"], "built": "I designed the prompts around our scorecards; recruiters use them alongside LinkedIn Recruiter and Gem", "meas": "Outreach 30% faster"}, "screen": {"name": "Screening guide assist", "trigger": "Starts when a candidate replies or is moved to the recruiter screen stage", "human": "Runs the screening conversation, listens for what isn't on the resume, and makes the advance or decline call", "inputs": "The job description, the 5 must-haves and the candidate's resume", "criteria": ["Suggest screening questions tied to each must-have", "Outline what a strong answer sounds like for this role", "Show where the candidate's experience matches and what to probe"], "output": "A screening guide with suggested questions, strong-answer cues and an experience match for the recruiter", "guard": ["Same core questions for every candidate", "Job-related questions only", "The guide never scores a candidate; the recruiter decides"], "built": "I designed the guide format and prompts; a Zapier automation built with an engineer calls the Claude API", "meas": "More consistent screens and fewer mismatched interviews"}, "notes": {"name": "Screen summary assist", "trigger": "Starts when the recruiter's Zoom screen ends", "human": "Leads the screen and decides whether to recommend the candidate; AI only transcribes so the recruiter can stay fully present", "inputs": "Zoom AI Companion transcript of the recruiter screen and the scorecard from Greenhouse", "criteria": ["Summarize what was discussed against each must-have", "Separate facts from impressions and quote evidence", "List open questions for the hiring manager"], "output": "A screen summary the recruiter reviews and uses to discuss the candidate with the hiring manager before advancing to panels", "guard": ["Candidates told in the invite that AI takes notes, with an option to opt out", "Never changes an interviewer's score", "Summaries only, recordings not kept"], "built": "I turned on AI Companion as Zoom admin; a Zapier automation built with an engineer calls the Claude API", "meas": "Faster, more consistent debriefs"}, "dossier": {"name": "Final-round brief assist", "trigger": "Starts when every panel interviewer has submitted feedback in Greenhouse", "human": "Checks the brief for accuracy and balance, adds context from every conversation, and makes the recommendation to the decision makers", "inputs": "All panel Zoom notes and scorecards, the screen summary and the shortlisting criteria", "criteria": ["Consolidate feedback from every panel into one view", "Show scores for each must-have and overall", "State the recommendation and the criteria the candidate was shortlisted on"], "output": "A one-page final-round brief that gives decision makers a quick view of scores, feedback and the recommendation before meeting the candidate", "guard": ["Quotes interviewers accurately and never changes a score", "Shows concerns as clearly as strengths", "The recruiter reviews it before leaders see it"], "built": "I designed the brief format; a Zapier automation built with an engineer calls the Claude API", "meas": "Faster final decisions and better-prepared final interviews"}, "updates": {"name": "Candidate updates assist", "trigger": "Starts when a candidate is moved to not selected at the screen, hiring manager review or final decision", "human": "Personally calls finalists with feedback, edits every note and keeps the door open for future roles", "inputs": "Stage the candidate reached, the decision reason and approved templates", "criteria": ["Tone matches how far the candidate got", "Thank them sincerely and keep it human", "Flag strong runners-up for future roles"], "output": "Draft decline note for the recruiter to personalize and send", "guard": ["No reasons that touch protected characteristics", "Finalists always get a personal call first", "Every candidate hears back within a set number of days"], "built": "A Zapier automation built with an engineer calls the Claude API", "meas": "Every candidate closed out on time, and candidate experience feedback"}, "approval": {"name": "Offer approval assist", "trigger": "Starts when the candidate is marked as a hire in Greenhouse", "human": "Recommends the compensation, answers approver questions and personally delivers the news to the candidate", "inputs": "Recommended compensation, pay band, approval rationale and the final-round brief", "criteria": ["Package the offer details and rationale for leadership approvers", "Route the offer for approval or decline", "Alert the recruiter the moment the offer is approved and good to go"], "output": "An offer approval packet sent to leadership approvers, then an alert to the recruiter once it is approved", "guard": ["Compensation data visible only to approvers", "Nothing reaches the candidate until the offer is approved", "The recruiter, not the system, discusses the offer with the candidate"], "built": "I designed the approval packet and routing; a Zapier automation built with an engineer calls the Claude API", "meas": "Time from hire decision to approved offer"}, "onboard": {"name": "Onboarding prep assist", "trigger": "Starts when the candidate accepts the formal offer in Greenhouse", "human": "Confirms the start date with the new hire, stays their point of contact and makes sure day one feels personal", "inputs": "Signed offer, start date, role, manager, and shipping details for equipment", "criteria": ["Update the dashboard to show the offer approved and accepted", "Notify every point of contact of the start date so tools and platforms are ready", "Route the equipment request for approval with the start date"], "output": "An updated dashboard, start-date notices to IT, the manager and other contacts, and an equipment approval request", "guard": ["Personal details shared only with people who need them", "Accounts are prepared but not active until the start date", "People Ops confirms the record before anything ships"], "built": "I designed the notifications and equipment request; a Zapier automation built with an engineer calls the Claude API", "meas": "New hires fully set up on day one"}, "reporting": {"name": "Reporting assist", "trigger": "Runs weekly from Greenhouse data", "human": "Interprets the numbers, advises hiring managers and leaders, and feeds insights into the next intake session", "inputs": "Funnel data from every Greenhouse stage", "criteria": ["Same metric definitions every week", "Flag missing or inconsistent data", "Call out changes worth a conversation"], "output": "Refreshed Tableau and Power BI dashboards and a plain-English summary for recruiters to review", "guard": ["Aggregate numbers only, no candidate names", "Numbers checked against the ATS before sharing"], "built": "I built the dashboards and scheduled exports as ATS admin, with a Zapier step for the summary", "meas": "25% more successful hires and 20% faster time to hire"}};
+  var ids=Object.keys(D);
+  function ul(xs){return "<ul>"+xs.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+  var co=document.getElementById("callout"),dgs=document.querySelectorAll(".diagram"),last=dgs[dgs.length-1];
+  function point(id){
+    var g=document.querySelector('svg [data-agent="'+id+'"]');if(!g)return;if(!last.contains(g)){co.classList.add("nopoint");return;}co.classList.remove("nopoint");
+    var r=g.getBoundingClientRect(),c=co.getBoundingClientRect();
+    var x=r.left+r.width/2-c.left-9;x=Math.max(16,Math.min(c.width-34,x));
+    co.style.setProperty("--px",x+"px");
+  }
+  function show(id,scroll){
+    var d=D[id];if(!d)return;
+    document.getElementById("co-name").textContent=d.name;
+    document.getElementById("co-trigger").textContent="Trigger: "+d.trigger;
+    document.getElementById("co-human").textContent=d.human||"";document.getElementById("co-inputs").textContent=d.inputs;
+    document.getElementById("co-criteria").innerHTML=ul(d.criteria);
+    document.getElementById("co-output").textContent=d.output;
+    document.getElementById("co-guard").innerHTML=ul(d.guard);
+    document.getElementById("co-built").textContent=d.built;
+    document.getElementById("co-meas").textContent=d.meas;
+    ids.forEach(function(k){
+      var b=document.getElementById("chip-"+k);if(b)b.setAttribute("aria-pressed",k===id?"true":"false");
+      document.querySelectorAll('svg [data-agent="'+k+'"]').forEach(function(g){g.classList.toggle("sel",k===id)});
+    });
+    point(id);cur=id;
+    if(scroll){var r=co.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight-120)co.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+  }
+  var cur=null,body=document.getElementById("coBody"),timer=null;
+  function close(){
+    body.hidden=true;co.classList.add("closed");cur=null;
+    ids.forEach(function(k){var b=document.getElementById("chip-"+k);if(b)b.setAttribute("aria-pressed","false");
+      document.querySelectorAll('svg [data-agent="'+k+'"]').forEach(function(g){g.classList.remove("sel")});});
+  }
+  function open(id,scroll){
+    if(cur===id){close();return;}
+    body.hidden=false;co.classList.remove("closed");show(id,scroll);
+  }
+  document.querySelectorAll("svg [data-agent]").forEach(function(g){
+    var id=g.getAttribute("data-agent");
+    g.addEventListener("click",function(e){e.stopPropagation();open(id,true)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(id,true)}});
+  });
+  document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();open(b.getAttribute("data-agent"),false)})});
+  document.getElementById("coClose").addEventListener("click",function(e){e.stopPropagation();close()});
+  var zones=[document.querySelector(".parts"),co];
+  zones.forEach(function(z){
+    z.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&timer){clearTimeout(timer);timer=null;}});
+    z.addEventListener("pointerleave",function(e){
+      if(e.pointerType!=="mouse"||cur===null)return;
+      if(timer)clearTimeout(timer);
+      timer=setTimeout(function(){timer=null;close()},450);
+    });
+  });
+  document.addEventListener("click",function(e){if(cur!==null&&!co.contains(e.target)&&!e.target.closest("svg [data-agent]"))close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur!==null)close();});
+  window.addEventListener("resize",function(){if(cur)point(cur)});
+  dgs.forEach(function(d){d.addEventListener("scroll",function(){if(cur)point(cur)})});
+})();
+</script>
+
+</body>
+</html>
