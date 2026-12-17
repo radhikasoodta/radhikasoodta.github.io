@@ -389,6 +389,56 @@ a.sup:hover{text-decoration:underline}
 .gap p{margin:0;color:var(--mute);font-size:15px;max-width:70ch}
 .cta{margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cta p{margin:0;font-size:17px;font-weight:700}
+
+[hidden]{display:none!important}
+/* v3: acts, talent map toggles, video slot */
+.arc{margin:14px 0 0;font-weight:700;font-size:15px}
+.arc::before{content:"";display:inline-block;width:22px;height:3px;background:var(--y);vertical-align:middle;margin-right:10px;border-radius:2px}
+.sh{grid-template-columns:minmax(0,1fr)}
+.act{border-top:1px solid var(--line)}
+.acth{padding:clamp(56px,8vw,104px) 0 clamp(4px,1vw,8px)}
+.acth .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:end}
+@media (max-width:640px){.acth .wrap{grid-template-columns:minmax(0,1fr);gap:8px}}
+.actn{font:400 clamp(56px,9vw,116px)/.9 var(--serif);white-space:nowrap;background:linear-gradient(transparent 60%,var(--y) 60%,var(--y) 88%,transparent 88%);color:var(--ink);padding:0 .06em;justify-self:start}
+.actt{font-size:clamp(30px,4vw,48px);max-width:24ch;margin:0 0 8px}
+.act .band{border-top:0;padding:clamp(40px,6vw,80px) 0}
+.act .band+.band{border-top:1px solid var(--line)}
+.act .band h2{font-size:clamp(30px,3.6vw,44px)}
+.act3{border-top:0;background:color-mix(in srgb,var(--y) 14%,var(--bg))}
+@media (prefers-color-scheme:dark){.act3{background:color-mix(in srgb,var(--y) 6%,var(--bg))}}
+.act3 .acth{background:#14161A;color:#F4F2EC;border-top:6px solid var(--y);padding-bottom:clamp(40px,6vw,72px)}
+.act3 .acth .lead{color:#C9CCD1;font-size:clamp(18px,1.9vw,22px);max-width:56ch}
+.act3 .actn{background:none;color:#FFD84A}
+.act3 .actt{font-size:clamp(34px,4.8vw,60px)}
+.act3 .band+.band{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.act3 .band h2{font-size:clamp(36px,4.6vw,58px)}
+.act3 .band .lead{font-size:clamp(18px,1.8vw,21px)}
+.incharge{margin-top:clamp(28px,4vw,44px)}
+.ich{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.why-c{gap:14px}
+.why-c>div{padding-top:12px}
+.why-c .ic{width:32px;height:32px;border-radius:10px;margin-bottom:8px}
+.why-c .ic svg{width:18px;height:18px}
+.why-c b{font-size:16px}
+.why-c p{font-size:14px}
+.tm .hd{font-weight:700;font-size:16px;margin:12px 0 0}
+.st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.st2>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.st2 b{display:block;font:400 34px/1 var(--serif)}
+.st2 span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.more-d{margin-top:14px;border-top:1px dashed var(--line)}
+.more-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;list-style:none}
+.more-d summary::-webkit-details-marker{display:none}
+.more-d summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg);margin-left:auto}
+.more-d[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.ptag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;background:var(--y);color:#14161A;border-radius:6px;padding:2px 8px;margin:0 0 6px}
+.hs .ev li.pli{list-style:none;margin:8px 0 0 -18px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.vid{padding:12px}
+.vbox{position:relative;border-radius:14px;overflow:hidden;background:#14161A;aspect-ratio:16/9}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:#FFD84A;color:#14161A;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.play svg{width:30px;height:30px;margin-left:4px}
+.vid figcaption{font-weight:700;font-size:14px;margin:10px 4px 2px}
 </style>
 </head>
 <body>
@@ -404,12 +454,13 @@ a.sup:hover{text-decoration:underline}
    <div>
     <h1>One scorecard. <span class="hl">Two experiences.</span></h1>
     <p class="lead">Kelly, you asked how much of the traditional playbook I'd keep. Here's my answer, and something I built to show it: every candidate gets the same interview prep, built from the scorecard the recruiter approved.</p>
+    <p class="arc">The idea, the proof, and the same model applied to the role I'm applying for.</p>
     <div class="me">
      <img src="../radhika.jpg" alt="Radhika Sood" width="60" height="60">
      <p><strong>Radhika Sood, Talent Acquisition Leader</strong><a href="https://radhikasoodta.github.io/">radhikasoodta.github.io</a> · <a href="https://radhikasoodta.github.io/ai-workflow/">How my AI recruiting workflow works</a></p>
     </div>
    </div>
-   <figure class="viz">
+   <figure class="viz" id="vizFig">
     <svg viewBox="0 0 600 300" role="img" aria-labelledby="vizT">
      <title id="vizT">One scorecard splits into two paths: the recruiter's search and the candidate's interview prep.</title>
      <g class="vcard">
@@ -430,20 +481,25 @@ a.sup:hover{text-decoration:underline}
     </svg>
     <div class="vl" aria-hidden="true"><div><b>Recruiter</b><span>a structured search in an hour</span></div><div><b>Candidate</b><span>knows what great looks like</span></div></div>
    </figure>
+   <figure class="viz vid" id="vidCard" hidden>
+    <div class="vbox"><video id="vid" controls preload="metadata" playsinline></video><button type="button" class="play" id="vidPlay" aria-label="Play the 60 second intro from Radhika"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+    <figcaption>60 seconds from Radhika</figcaption>
+   </figure>
   </div>
  </div>
 </header>
 
 <nav class="pills" aria-label="Sections">
- <div class="wrap"><a href="#answer">My answer</a><a href="#candidate">Candidate side</a><a href="#recruiter">Recruiter side</a><a href="#talent-map">Talent map</a><a href="#first-90">First 90 days</a><a href="#hire-scorecard">The scorecard for this role</a></div>
+ <div class="wrap"><a href="#idea">The idea</a><a href="#proof">The proof</a><a href="#for-this-role">For this role</a><a href="#talk">Let's talk</a></div>
 </nav>
 
 <main id="main">
 
+<div class="act act1" id="idea">
+<header class="acth" aria-labelledby="act1-t"><div class="wrap"><span class="actn">Act 1</span><div><h2 class="actt" id="act1-t">The idea</h2><p class="lead">One approved scorecard drives two experiences: the candidate's interview prep and the recruiter's search.</p></div></div></header>
 <section class="band" id="answer" aria-labelledby="h-answer">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">01</span>
    <div class="rv"><p class="kick">My answer</p><h2 id="h-answer">How much of the playbook would I keep? <span class="hl">About a third.</span></h2><p class="lead">I'd keep the moments where judgment and trust decide the hire, cut the busywork between them, and reinvent the parts candidates have always experienced as a black box.</p></div>
   </div>
   <div class="obs">
@@ -460,7 +516,6 @@ a.sup:hover{text-decoration:underline}
 <section class="band tint" id="candidate" aria-labelledby="h-cand">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">02</span>
    <div class="rv"><p class="kick">Candidate side</p><h2 id="h-cand">Interview Prep Coach</h2><p class="lead">The scorecard the recruiter approved becomes the candidate's prep guide: every stage, what each interviewer looks for, and a place to practice with feedback against the same rubric. Every candidate gets the same head start, and interviews get better.</p></div>
   </div>
   <div class="roles-row rv"><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
@@ -498,7 +553,6 @@ a.sup:hover{text-decoration:underline}
 <section class="band" id="recruiter" aria-labelledby="h-rec">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">03</span>
    <div class="rv"><p class="kick">Recruiter side</p><h2 id="h-rec">Req Copilot</h2><p class="lead">The same scorecard, built here first. AI drafts, a recruiter approves every step, and nothing goes to Ashby until all six are approved.</p></div>
   </div>
   <div class="roles-row rv"><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
@@ -534,74 +588,22 @@ a.sup:hover{text-decoration:underline}
    </div>
   </div>
   <div class="same rv"><span class="same-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Same scorecard as the candidate side</span><ul class="chips chipsSame"></ul></div>
+  <div class="incharge rv"><h3 class="ich">How it keeps recruiters in charge</h3>
+  <div class="why why-c">
+   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><b>Nothing ships unapproved</b><p>Every step has an approve control. Drafts stay drafts until a recruiter signs off, which is how I ran AI in production: a person approves every decision.</p></div>
+   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h12M3 18h7"/></svg></span><b>Same bar for every candidate</b><p>The scorecard weights and 1 to 4 rubric come from the intake, so every interviewer scores against the same criteria and debriefs are faster.</p></div>
+   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg></span><b>Built to plug into an ATS</b><p>Scorecard competencies, interview stages and outreach map directly onto ATS interview plans and email templates, such as Ashby's.</p></div>
+  </div>
+  </div>
  </div>
 </section>
+</div>
 
-<section class="band" id="talent-map" aria-labelledby="h-tm">
- <div class="wrap">
-  <div class="sh">
-   <span class="sn" aria-hidden="true">04</span>
-   <div class="rv"><p class="kick">Talent map</p><h2 id="h-tm">Where I'd look first</h2><p class="lead">You named new talent markets as a 2027 priority. Here is a short, sourced brief on where lab informatics and LIMS talent sits. AI keeps a map like this current; the shortlist stays human judgment.</p></div>
-  </div>
-    <p class="disc rv" style="margin-bottom:16px">Figures are U.S. Bureau of Labor Statistics OEWS 2025 annual estimates unless noted. A location quotient (LQ) of 1.0 is the U.S. average concentration of that job; 3.0 is three times the average. Each figure links to its source.</p>
-  <div class="tm">
-   <article class="rv">
-    <p class="kick">Region 1</p>
-    <h3>Puerto Rico</h3>
-    <p class="tag">San Juan-Bayamón-Caguas metro</p>
-    <h4>Why this market</h4>
-    <p>A deep bench of people who already use lab systems every day in regulated manufacturing: chemical technicians at an LQ of 2.98 (760 jobs) <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000019403117">BLS</a>, compliance officers at 2.43 (4,500 jobs) <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000013104117">BLS</a> and chemists at 1.86 <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000019203117">BLS</a>. Invest Puerto Rico calls the island the #1 producer and exporter of pharmaceuticals in the U.S. <a class="sup" href="https://www.investpr.org/key-sectors/biosciences/">Invest PR</a></p>
-    <h4>Talent pools to tap</h4>
-    <ul><li>QC, validation and compliance teams at pharma and medical device plants</li><li>UPR Mayagüez chemical engineering and UPR Medical Sciences School of Pharmacy</li><li>Polytechnic University of Puerto Rico engineering and computer science, and UPR Bayamón</li></ul>
-    <h4>Roles it suits</h4>
-    <p>LIMS implementation consultants with QC lab experience, validation engineers, and bilingual services and support.</p>
-    <h4>Watch for</h4>
-    <p>Software testing talent is thin (LQ 0.28 <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000015125317">BLS</a>), and the large plants compete for the same people.</p>
-    <p class="own"><b>What a person still owns:</b> relationships with plant QC leaders and university faculty, and a local employer story in Spanish and English.</p>
-   </article>
-   <article class="rv">
-    <p class="kick">Region 2</p>
-    <h3>South Florida</h3>
-    <p class="tag">Miami-Fort Lauderdale metro, home of STARLIMS headquarters in Hollywood <a class="sup" href="https://www.starlims.com/contact-us/">STARLIMS</a></p>
-    <h4>Why this market</h4>
-    <p>The biggest software bench of the three, close to headquarters: about 9,000 computer systems analysts (LQ 0.96) <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000015121117">BLS</a>, 1,960 software QA analysts and testers <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000015125301">BLS</a>, and compliance officers above the national concentration at 1.39 <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000013104117">BLS</a>.</p>
-    <h4>Talent pools to tap</h4>
-    <ul><li>Software and QA teams across the metro</li><li>Nova Southeastern University College of Pharmacy</li><li>FIU Department of Chemistry and Biochemistry</li></ul>
-    <h4>Roles it suits</h4>
-    <p>Lab software engineers, QA and test engineers, and product and implementation roles that work closely with headquarters.</p>
-    <h4>Watch for</h4>
-    <p>Few chemists for the size of the metro (LQ 0.29 <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000019203117">BLS</a>), so domain-heavy LIMS roles may need remote hires.</p>
-    <p class="own"><b>What a person still owns:</b> the headquarters employer brand, campus partnerships and referrals from the current team.</p>
-   </article>
-   <article class="rv">
-    <p class="kick">Region 3</p>
-    <h3>New Jersey</h3>
-    <p class="tag">Statewide pharma cluster</p>
-    <h4>Why this market</h4>
-    <p>Strong on both the science and the software side: chemists at an LQ of 2.31 (5,280 jobs) <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000019203117">BLS</a>, natural sciences managers at 3.35 <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000011912117">BLS</a> and software QA analysts and testers at 1.27 <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000015125317">BLS</a>. Choose New Jersey reports eight of the top 10 global biopharmaceutical companies and over 5,600 life sciences establishments in the state. <a class="sup" href="https://choosenj.com/key-industries/life-sciences/">Choose NJ</a></p>
-    <h4>Talent pools to tap</h4>
-    <ul><li>Lab informatics, QA and validation teams at large pharma</li><li>Stevens Institute of Technology, Master's in Pharmaceutical Manufacturing</li><li>NJIT, MS Pharmaceutical Engineering, and Rutgers School of Pharmacy</li></ul>
-    <h4>Roles it suits</h4>
-    <p>Senior LIMS consultants, solution architects, validation leads and customer-facing account roles.</p>
-    <h4>Watch for</h4>
-    <p>The highest pay of the three regions and heavy competition from large pharma and consultancies.</p>
-    <p class="own"><b>What a person still owns:</b> a reason to leave big pharma for a software company, told by people who made that move.</p>
-   </article>
-  </div>
-  <div class="src rv"><b>Sources</b><ol>
-   <li>U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, 2025 annual estimates, via data.bls.gov series linked in each card.</li>
-   <li>Invest Puerto Rico, Biosciences: <a href="https://www.investpr.org/key-sectors/biosciences/">investpr.org/key-sectors/biosciences</a></li>
-   <li>STARLIMS, Contact us (headquarters address): <a href="https://www.starlims.com/contact-us/">starlims.com/contact-us</a></li>
-   <li>Choose New Jersey, Life Sciences: <a href="https://choosenj.com/key-industries/life-sciences/">choosenj.com/key-industries/life-sciences</a></li>
-   <li>Programs: <a href="https://www.uprm.edu/inqu/">UPR Mayagüez Chemical Engineering</a>, <a href="https://rcm1.rcm.upr.edu/farmacia/">UPR Medical Sciences School of Pharmacy</a>, <a href="https://pupr.edu/academics/">Polytechnic University of PR</a>, <a href="https://www.uprb.edu/sobre-uprb/decanato-de-asuntos-estudiantiles/admisiones/programas-academicos/">UPR Bayamón</a>, <a href="https://pharmacy.nova.edu/">Nova Southeastern College of Pharmacy</a>, <a href="https://case.fiu.edu/chemistry/">FIU Chemistry and Biochemistry</a>, <a href="https://www.stevens.edu/academics/program/pharmaceutical-manufacturing-masters">Stevens</a>, <a href="https://www.njit.edu/academics/degree/ms-pharmaceutical-engineering">NJIT</a>, <a href="https://pharmacy.rutgers.edu/programs/academic-programs/">Rutgers</a></li>
-  </ol></div>
- </div>
-</section>
-
+<div class="act act2" id="proof">
+<header class="acth" aria-labelledby="act2-t"><div class="wrap"><span class="actn">Act 2</span><div><h2 class="actt" id="act2-t">The proof</h2><p class="lead">What this way of hiring delivered in production, and where I'd look for talent next.</p></div></div></header>
 <section class="band" id="results" aria-labelledby="h-res">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">05</span>
    <div class="rv"><p class="kick">Results</p><h2 id="h-res">What this approach delivered in production</h2><p class="lead">The same human-approved AI workflow I ran as first talent leader at a Series A SaaS company while headcount grew from about 70 to 145.</p></div>
   </div>
   <div class="res obs" id="resGrid">
@@ -613,10 +615,85 @@ a.sup:hover{text-decoration:underline}
  </div>
 </section>
 
+<section class="band" id="talent-map" aria-labelledby="h-tm">
+ <div class="wrap">
+  <div class="sh">
+   <div class="rv"><p class="kick">Talent map</p><h2 id="h-tm">Where I'd look first</h2><p class="lead">You named new talent markets as a 2027 priority. Here is a short, sourced brief on where lab informatics and LIMS talent sits. AI keeps a map like this current; the shortlist stays human judgment.</p></div>
+  </div>
+    <p class="disc rv" style="margin-bottom:16px">Figures are U.S. Bureau of Labor Statistics OEWS 2025 annual estimates unless noted. A location quotient (LQ) of 1.0 is the U.S. average concentration of that job; 3.0 is three times the average. Each figure links to its source.</p>
+  <div class="tm">
+   <article class="rv">
+    <p class="kick">Region 1</p>
+    <h3>Puerto Rico</h3>
+    <p class="tag">San Juan-Bayamón-Caguas metro</p>
+    <p class="hd">A deep bench of people who already use lab systems every day in regulated manufacturing.</p>
+    <div class="st2"><div><b>2.98</b><span>LQ for chemical technicians, 760 jobs <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000019403117">BLS</a></span></div><div><b>2.43</b><span>LQ for compliance officers, 4,500 jobs <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000013104117">BLS</a></span></div></div>
+    <details class="more-d"><summary>See talent pools and watch-outs</summary>
+     <h4>Why this market</h4><p>Chemists also sit well above the national concentration, at an LQ of 1.86 <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000019203117">BLS</a>. Invest Puerto Rico calls the island the #1 producer and exporter of pharmaceuticals in the U.S. <a class="sup" href="https://www.investpr.org/key-sectors/biosciences/">Invest PR</a></p>
+     <h4>Talent pools to tap</h4><ul><li>QC, validation and compliance teams at pharma and medical device plants</li><li>UPR Mayagüez chemical engineering and UPR Medical Sciences School of Pharmacy</li><li>Polytechnic University of Puerto Rico engineering and computer science, and UPR Bayamón</li></ul>
+     <h4>Roles it suits</h4><p>LIMS implementation consultants with QC lab experience, validation engineers, and bilingual services and support.</p>
+     <h4>Watch for</h4><p>Software testing talent is thin (LQ 0.28 <a class="sup" href="https://data.bls.gov/timeseries/OEUM004198000000015125317">BLS</a>), and the large plants compete for the same people.</p>
+     <p class="own"><b>What a person still owns:</b> relationships with plant QC leaders and university faculty, and a local employer story in Spanish and English.</p>
+    </details>
+   </article>
+   <article class="rv">
+    <p class="kick">Region 2</p>
+    <h3>South Florida</h3>
+    <p class="tag">Miami-Fort Lauderdale metro, home of STARLIMS headquarters in Hollywood <a class="sup" href="https://www.starlims.com/contact-us/">STARLIMS</a></p>
+    <p class="hd">The biggest software bench of the three, close to headquarters.</p>
+    <div class="st2"><div><b>9,000</b><span>computer systems analysts, LQ 0.96 <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000015121117">BLS</a></span></div><div><b>1,960</b><span>software QA analysts and testers <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000015125301">BLS</a></span></div></div>
+    <details class="more-d"><summary>See talent pools and watch-outs</summary>
+     <h4>Why this market</h4><p>Compliance officers sit above the national concentration, at an LQ of 1.39 <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000013104117">BLS</a>, useful for validation and quality roles.</p>
+     <h4>Talent pools to tap</h4><ul><li>Software and QA teams across the metro</li><li>Nova Southeastern University College of Pharmacy</li><li>FIU Department of Chemistry and Biochemistry</li></ul>
+     <h4>Roles it suits</h4><p>Lab software engineers, QA and test engineers, and product and implementation roles that work closely with headquarters.</p>
+     <h4>Watch for</h4><p>Few chemists for the size of the metro (LQ 0.29 <a class="sup" href="https://data.bls.gov/timeseries/OEUM003310000000019203117">BLS</a>), so domain-heavy LIMS roles may need remote hires.</p>
+     <p class="own"><b>What a person still owns:</b> the headquarters employer brand, campus partnerships and referrals from the current team.</p>
+    </details>
+   </article>
+   <article class="rv">
+    <p class="kick">Region 3</p>
+    <h3>New Jersey</h3>
+    <p class="tag">Statewide pharma cluster</p>
+    <p class="hd">Strong on both the science and the software side.</p>
+    <div class="st2"><div><b>2.31</b><span>LQ for chemists, 5,280 jobs <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000019203117">BLS</a></span></div><div><b>1.27</b><span>LQ for software QA analysts and testers <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000015125317">BLS</a></span></div></div>
+    <details class="more-d"><summary>See talent pools and watch-outs</summary>
+     <h4>Why this market</h4><p>Natural sciences managers sit at an LQ of 3.35 <a class="sup" href="https://data.bls.gov/timeseries/OEUS340000000000011912117">BLS</a>. Choose New Jersey reports eight of the top 10 global biopharmaceutical companies and over 5,600 life sciences establishments in the state. <a class="sup" href="https://choosenj.com/key-industries/life-sciences/">Choose NJ</a></p>
+     <h4>Talent pools to tap</h4><ul><li>Lab informatics, QA and validation teams at large pharma</li><li>Stevens Institute of Technology, Master's in Pharmaceutical Manufacturing</li><li>NJIT, MS Pharmaceutical Engineering, and Rutgers School of Pharmacy</li></ul>
+     <h4>Roles it suits</h4><p>Senior LIMS consultants, solution architects, validation leads and customer-facing account roles.</p>
+     <h4>Watch for</h4><p>The highest pay of the three regions and heavy competition from large pharma and consultancies.</p>
+     <p class="own"><b>What a person still owns:</b> a reason to leave big pharma for a software company, told by people who made that move.</p>
+    </details>
+   </article>
+  </div>
+  <div class="src rv"><b>Sources</b><ol>
+   <li>U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, 2025 annual estimates, via data.bls.gov series linked in each card.</li>
+   <li>Invest Puerto Rico, Biosciences: <a href="https://www.investpr.org/key-sectors/biosciences/">investpr.org/key-sectors/biosciences</a></li>
+   <li>STARLIMS, Contact us (headquarters address): <a href="https://www.starlims.com/contact-us/">starlims.com/contact-us</a></li>
+   <li>Choose New Jersey, Life Sciences: <a href="https://choosenj.com/key-industries/life-sciences/">choosenj.com/key-industries/life-sciences</a></li>
+   <li>Programs: <a href="https://www.uprm.edu/inqu/">UPR Mayagüez Chemical Engineering</a>, <a href="https://rcm1.rcm.upr.edu/farmacia/">UPR Medical Sciences School of Pharmacy</a>, <a href="https://pupr.edu/academics/">Polytechnic University of PR</a>, <a href="https://www.uprb.edu/sobre-uprb/decanato-de-asuntos-estudiantiles/admisiones/programas-academicos/">UPR Bayamón</a>, <a href="https://pharmacy.nova.edu/">Nova Southeastern College of Pharmacy</a>, <a href="https://case.fiu.edu/chemistry/">FIU Chemistry and Biochemistry</a>, <a href="https://www.stevens.edu/academics/program/pharmaceutical-manufacturing-masters">Stevens</a>, <a href="https://www.njit.edu/academics/degree/ms-pharmaceutical-engineering">NJIT</a>, <a href="https://pharmacy.rutgers.edu/programs/academic-programs/">Rutgers</a></li>
+  </ol></div>
+ </div>
+</section>
+</div>
+
+<div class="act act3" id="for-this-role">
+<header class="acth" aria-labelledby="act3-t"><div class="wrap"><span class="actn">Act 3</span><div><h2 class="actt" id="act3-t">The same model, for the role I applied for</h2><p class="lead">Everything above is a model for how STARLIMS could hire. Here it is pointed at the one role I care most about.</p></div></div></header>
+<section class="band" id="hire-scorecard" aria-labelledby="h-hs">
+ <div class="wrap">
+  <div class="sh">
+   <div class="rv"><p class="kick">The scorecard for this role</p><h2 id="h-hs">The scorecard I'd use to hire me</h2><p class="lead">This is the role I applied for. Here's the scorecard I'd build for it, with my evidence next to each line. The scoring is yours.</p></div>
+  </div>
+  <p class="disc rv">Built from the public <a href="https://starlims.applytojob.com/apply/KhefVxpDJd/Head-Of-Talent-Acquisition" target="_blank" rel="noopener">Head of Talent Acquisition posting</a>. Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.</p>
+  <div class="same rv" style="margin-top:12px"><span class="same-l">Same scorecard format</span><ul class="chips" id="hsChips"></ul></div>
+  <div class="hs" id="hsCards"></div>
+  <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>I've hired across seven regions, but not for LIMS and lab informatics roles. In my first weeks I'd sit with your implementation, product and engineering leads to learn what great looks like for those roles before I change how we hire for them.</p></div>
+  <div class="cta rv"><p>If this is worth a conversation, I'd love 20 minutes.</p><a class="btn" href="mailto:radstan@gmail.com">Email radstan@gmail.com</a></div>
+ </div>
+</section>
+
 <section class="band" id="first-90" aria-labelledby="h-90">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">06</span>
    <div class="rv"><p class="kick">My plan</p><h2 id="h-90">My first 90 days at STARLIMS</h2></div>
   </div>
   <div class="days">
@@ -627,24 +704,9 @@ a.sup:hover{text-decoration:underline}
  </div>
 </section>
 
-<section class="band tint" id="hire-scorecard" aria-labelledby="h-hs">
- <div class="wrap">
-  <div class="sh">
-   <span class="sn" aria-hidden="true">07</span>
-   <div class="rv"><p class="kick">The scorecard for this role</p><h2 id="h-hs">The scorecard I'd use to hire me</h2><p class="lead">This is the role I applied for. Here's the scorecard I'd build for it, with my evidence next to each line. The scoring is yours.</p></div>
-  </div>
-  <p class="disc rv">Built from the public <a href="https://starlims.applytojob.com/apply/KhefVxpDJd/Head-Of-Talent-Acquisition" target="_blank" rel="noopener">Head of Talent Acquisition posting</a>. Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.</p>
-  <div class="same rv" style="margin-top:12px"><span class="same-l">Same scorecard format</span><ul class="chips" id="hsChips"></ul></div>
-  <div class="hs" id="hsCards"></div>
-  <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>STARLIMS hires across several countries. Most of my hiring has been US-focused, so in my first months I'd lean on your regional leaders and local partners to learn each market before I change anything there. I'd rather learn it right than guess.</p></div>
-  <div class="cta rv"><p>If this is worth a conversation, I'd love 20 minutes.</p><a class="btn" href="mailto:radstan@gmail.com">Email radstan@gmail.com</a></div>
- </div>
-</section>
-
 <section class="band" id="roadmap" aria-labelledby="h-rm">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">08</span>
    <div class="rv"><p class="kick">2027 roadmap</p><h2 id="h-rm">Where I'd put AI on your 2027 roadmap</h2><p class="lead">You named five things in your post. Here is how I would use AI in each, always with a recruiter approving the output.</p></div>
   </div>
   <table class="rm rv">
@@ -659,27 +721,13 @@ a.sup:hover{text-decoration:underline}
   </table>
  </div>
 </section>
+</div>
 
-<section class="band" aria-labelledby="h-why">
+<section class="band close" id="talk" aria-labelledby="h-close">
  <div class="wrap">
   <div class="sh">
-   <span class="sn" aria-hidden="true">09</span>
-   <div class="rv"><p class="kick">Guardrails</p><h2 id="h-why">How it keeps recruiters in charge</h2></div>
-  </div>
-  <div class="why">
-   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><b>Nothing ships unapproved</b><p>Every step has an approve control. Drafts stay drafts until a recruiter signs off, which is how I ran AI in production: a person approves every decision.</p></div>
-   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h12M3 18h7"/></svg></span><b>Same bar for every candidate</b><p>The scorecard weights and 1 to 4 rubric come from the intake, so every interviewer scores against the same criteria and debriefs are faster.</p></div>
-   <div class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg></span><b>Built to plug into an ATS</b><p>Scorecard competencies, interview stages and outreach map directly onto ATS interview plans and email templates, such as Ashby's.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="band close" aria-labelledby="h-close">
- <div class="wrap">
-  <div class="sh">
-   <span class="sn" aria-hidden="true">10</span>
    <div class="rv">
-    <h2 id="h-close">Thank you for asking a <span class="hl">real question.</span></h2>
+    <h2 id="h-close">Let's <span class="hl">talk.</span></h2>
     <p class="lead">Kelly, thank you for asking a real question. I'd love 20 minutes to hear what you're building at STARLIMS and walk you through how I'd approach it.</p>
     <div class="row">
      <a class="btn" href="mailto:radstan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>radstan@gmail.com</a>
@@ -708,6 +756,22 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).replace(/\s+/g,' ').trim();
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
 const DISC='Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.';
+
+/* ---------- intro video ----------
+   Set HAS_VIDEO to true once starlims/radhika-intro.mp4 is in the repo (keep it under 25 MB).
+   Optional: starlims/radhika-intro.jpg (poster) and starlims/radhika-intro.vtt (captions) load only if they exist. */
+const HAS_VIDEO=false;
+if(HAS_VIDEO){
+ const v=$('#vid'),card=$('#vidCard'),fig=$('#vizFig'),btn=$('#vidPlay');
+ const has=u=>fetch(u,{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
+ v.src='radhika-intro.mp4';
+ has('radhika-intro.jpg').then(ok=>{if(ok)v.poster='radhika-intro.jpg';});
+ has('radhika-intro.vtt').then(ok=>{if(!ok)return;const t=document.createElement('track');t.kind='captions';t.srclang='en';t.label='English';t.src='radhika-intro.vtt';v.appendChild(t);});
+ v.addEventListener('error',()=>{card.hidden=true;fig.hidden=false;});
+ v.addEventListener('play',()=>{btn.hidden=true;});
+ btn.addEventListener('click',()=>{v.play().catch(()=>{});});
+ card.hidden=false;fig.hidden=true;
+}
 
 /* Two example roles, written in my own words from live public STARLIMS postings (December 2026). */
 const ROLES={
@@ -755,13 +819,13 @@ const HIRE=[
  {c:"Recruiting strategy and hiring plans with leadership",w:20,top:"Sets the global hiring plan with the SVP of People and business leaders, and reports pipeline health, time to fill and quality of hire that leaders act on.",
   ev:[["18+ years in talent acquisition, 8+ years leading teams.",HOME,'Portfolio'],["Hiring plans co-owned with the C-suite, with headcount set against revenue and runway.",HOME+'#principles','Portfolio']]},
  {c:"Recruiting operations: process, ATS, scorecards and reporting",w:25,top:"Builds one documented process on the ATS with shared scorecards, stages and dashboards that every team uses.",
-  ev:[["First talent leader after Series A: built recruiting to audit-ready as headcount doubled, from about 70 to 145 employees.",WF,'AI workflow'],["Hands-on with Ashby, Greenhouse, LinkedIn Recruiter and Gem, and builds with Claude.",HOME,'Portfolio'],["Ran change for 60+ leaders and managers while consolidating two ATS platforms into one.",HOME+'#mandates','Portfolio']]},
+  ev:[["First talent leader after Series A: built recruiting from scratch into a documented, repeatable process as headcount doubled, from about 70 to 145 employees.",WF,'AI workflow'],["Hands-on with Ashby, Greenhouse, LinkedIn Recruiter and Gem, and builds with Claude.",HOME,'Portfolio'],["Ran change for 60+ leaders and managers while consolidating two ATS platforms into one.",HOME+'#mandates','Portfolio']]},
  {c:"AI in recruiting with fairness and privacy guardrails",w:20,top:"Builds AI tools the team uses every day, sets the rules for using them, and checks results for accuracy and fairness before anything reaches a candidate.",
   ev:[["Designed eleven AI assistants for recruiting, with a person approving every output before a candidate or leader sees it.",WF,'AI workflow'],["30% less outreach time and 20% faster time to hire.",WF,'AI workflow']]},
  {c:"Leading recruiters and hiring across regions",w:15,top:"Leads and grows a recruiting team, hires across more than one country, and still runs senior searches as a player-coach.",
-  ev:[["Led teams of up to 12 across the US, India, Latin America and Romania.",HOME,'Portfolio'],["Executive searches, including an SVP Customer Success and a Sr. Director of Data Engineering.",HOME+'#mandates','Portfolio']]},
+  ev:[["Led teams of up to 12 and hired across the US, Canada, Mexico, Latin America, Europe including Romania, and India.",null,null],["Executive searches, including an SVP Customer Success and a Sr. Director of Data Engineering.",HOME+'#mandates','Portfolio']]},
  {c:"Employer brand, careers site and candidate experience",w:20,top:"Launches a careers site and employer brand with results to show, and sets candidate experience standards that are measured.",
-  ev:[["Personal calls to finalists, timely updates and feedback, so every candidate feels respected.",WF,'AI workflow'],["Launching a careers site or employer brand: Let's talk about this one.",null,null]]}
+  ev:[["Personal calls to finalists, timely updates and feedback, so every candidate feels respected.",WF,'AI workflow'],["Start the careers site from the scorecards, so every role page shows the stages and what great looks like. Tell the employer story through real STARLIMS people, including those who moved from lab or pharma roles into software. Measure it with applicant quality and candidate survey scores, not just traffic.","proposed",null]]}
 ];
 
 if(LIVE_URL) $$('a.live').forEach(a=>{a.href=LIVE_URL;a.hidden=false;});
@@ -939,7 +1003,7 @@ function setRole(k){
 (()=>{
  const m=Math.max(...HIRE.map(x=>x.w));
  $('#hsChips').innerHTML=HIRE.map(x=>`<li class="chip">${esc(x.c)}<span>${x.w}%</span></li>`).join('');
- $('#hsCards').innerHTML=HIRE.map((x,i)=>`<article class="rv"><div class="sc-c"><b>${esc(x.c)}</b><span class="wt"><span class="bar" aria-hidden="true"><i data-w="${Math.round(x.w/m*100)}"></i></span><span class="pct">${x.w}%</span></span></div><h4>What great looks like</h4><p>${esc(x.top)}</p><h4>My evidence</h4><ul class="ev">${x.ev.map(([t,u,l])=>`<li>${esc(t)}${u?` <a href="${u}">${esc(l)}</a>`:''}</li>`).join('')}</ul><div class="yc"><span id="yc${i}">Your call, Kelly</span><div class="dots" role="radiogroup" aria-labelledby="yc${i}">${[1,2,3,4].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} of 4 for ${esc(x.c)}" data-n="${n}">${n}</button>`).join('')}</div></div></article>`).join('');
+ $('#hsCards').innerHTML=HIRE.map((x,i)=>`<article class="rv"><div class="sc-c"><b>${esc(x.c)}</b><span class="wt"><span class="bar" aria-hidden="true"><i data-w="${Math.round(x.w/m*100)}"></i></span><span class="pct">${x.w}%</span></span></div><h4>What great looks like</h4><p>${esc(x.top)}</p><h4>My evidence</h4><ul class="ev">${x.ev.map(([t,u,l])=>u==='proposed'?`<li class="pli"><span class="ptag">How I'd approach it (proposed)</span>${esc(t)}</li>`:`<li>${esc(t)}${u?` <a href="${u}">${esc(l)}</a>`:''}</li>`).join('')}</ul><div class="yc"><span id="yc${i}">Your call, Kelly</span><div class="dots" role="radiogroup" aria-labelledby="yc${i}">${[1,2,3,4].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} of 4 for ${esc(x.c)}" data-n="${n}">${n}</button>`).join('')}</div></div></article>`).join('');
  const bars=$$('#hsCards .bar i');
  const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bars.forEach(b=>b.style.width=b.dataset.w+'%');bio.disconnect();}}),{threshold:.1});
  bio.observe($('#hsCards'));
