@@ -565,7 +565,7 @@ a.sup:hover{text-decoration:underline}
      <button type="button" class="btn gh" id="reset">Load the example</button>
     </div>
     <p id="status" class="status" aria-live="polite"></p>
-    <p class="note">The job description is summarized in my own words from the public posting. <a class="live" hidden target="_blank" rel="noopener">Try it live with your own job description</a></p>
+    <p class="note">The job description is summarized in my own words from the public posting.</p>
    </div>
    <div>
     <div class="railw" id="outHead"><h3 id="outTitle">Search kit</h3><span class="count" id="count" aria-live="polite">0 of 6 approved</span></div>
@@ -632,6 +632,7 @@ a.sup:hover{text-decoration:underline}
     <p id="pStatus" class="status" aria-live="polite"></p>
     <div id="pOut" class="fb" hidden></div>
     <p class="coach">Feedback is coaching only. It is never shared with interviewers or used to score candidates.</p>
+    <p class="coach">Demo: feedback shown is an example, built against the same rubric.</p>
    </div>
   </div>
   <div class="callout rv" id="agentCallout" hidden><b>A familiar principle</b><span></span></div>
@@ -655,7 +656,7 @@ a.sup:hover{text-decoration:underline}
   </div>
   <p class="disc rv">Built from the public <a href="https://starlims.applytojob.com/apply/KhefVxpDJd/Head-Of-Talent-Acquisition" target="_blank" rel="noopener">Head of Talent Acquisition posting</a>. Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.</p>
   <div class="hs" id="hsCards"></div>
-  <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>I've hired across seven regions, but not for LIMS and lab informatics roles. In my first weeks I'd sit with your implementation, product and engineering leads to learn what great looks like for those roles before I change how we hire for them.</p></div>
+  <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>I've hired across the US, Canada, Mexico, Latin America, Europe and India, but not for LIMS and lab informatics roles. In my first weeks I'd sit with your implementation, product and engineering leads to learn what great looks like for those roles before I change how we hire for them.</p></div>
   <div class="cta rv"><p>If this is worth a conversation, I'd love 20 minutes.</p><a class="btn" href="mailto:radstan@gmail.com">Email radstan@gmail.com</a></div>
  </div>
 </section>
@@ -666,9 +667,9 @@ a.sup:hover{text-decoration:underline}
    <div class="rv"><p class="kick">Track record</p><h2 id="h-res">What my own AI recruiting workflow delivered</h2><p class="lead">Separate from the demo above. As first talent leader at a Series A SaaS company, I built eleven AI assistants for recruiting, with a person approving every output. These are the results while headcount grew from about 70 to 145.</p></div>
   </div>
   <div class="res obs" id="resGrid">
-   <div class="rv"><span class="big"><span class="cnt" data-from="0" data-to="30">30</span>%</span><b>less outreach time</b><p>AI drafts first outreach; the recruiter edits and sends.</p></div>
-   <div class="rv"><span class="big"><span class="cnt" data-from="0" data-to="20">20</span>%</span><b>faster time to hire</b><p>Across the searches run through the AI-assisted workflow, with a person approving every step.</p></div>
-   <div class="rv"><span class="big">70<small>to</small><span class="cnt" data-from="70" data-to="145">145</span></span><b>employees</b><p>Hired across engineering, ML and data, sales, customer success and finance with a lean team.</p></div>
+   <div class="rv"><span class="big"><span class="vh">30%</span><span aria-hidden="true"><span class="cnt" data-from="0" data-to="30">30</span>%</span></span><b>less outreach time</b><p>AI drafts first outreach; the recruiter edits and sends.</p></div>
+   <div class="rv"><span class="big"><span class="vh">20%</span><span aria-hidden="true"><span class="cnt" data-from="0" data-to="20">20</span>%</span></span><b>faster time to hire</b><p>Across the searches run through the AI-assisted workflow, with a person approving every step.</p></div>
+   <div class="rv"><span class="big"><span class="vh">70 to 145</span><span aria-hidden="true">70<small>to</small><span class="cnt" data-from="70" data-to="145">145</span></span></span><b>employees</b><p>Hired across engineering, ML and data, sales, customer success and finance with a lean team.</p></div>
   </div>
   <p class="more">Full write-up: <a href="https://radhikasoodta.github.io/ai-workflow/">radhikasoodta.github.io/ai-workflow</a></p>
  </div>
@@ -684,6 +685,7 @@ a.sup:hover{text-decoration:underline}
     <div class="row">
      <a class="btn" href="mailto:radstan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>radstan@gmail.com</a>
      <a class="btn gh" href="https://radhikasoodta.github.io/">radhikasoodta.github.io</a>
+     <a class="btn gh" href="https://www.linkedin.com/in/radhikasood" target="_blank" rel="noopener">LinkedIn</a>
     </div>
    </div>
   </div>
@@ -696,8 +698,6 @@ a.sup:hover{text-decoration:underline}
 
 <script>
 (()=>{
-// Paste the claude.ai artifact link here to show the "Try it live" links. Leave empty to hide them.
-const LIVE_URL="https://claude.ai/artifact/WGBsQRJkTuoumQFk29v5Bz";
 // Set to false to hide the "Where I'd lean on your team first" card.
 const SHOW_GAP=true;
 
@@ -769,19 +769,17 @@ fb:{level:3,comp:"Engineering transformation leadership",strengths:["You mapped 
 const HOME='https://radhikasoodta.github.io/', WF='https://radhikasoodta.github.io/ai-workflow/';
 const HIRE=[
  {c:"Recruiting strategy and hiring plans with leadership",w:20,top:"Sets the global hiring plan with the SVP of People and business leaders, and reports pipeline health, time to fill and quality of hire that leaders act on.",
-  ev:[["18+ years in talent acquisition, 8+ years leading teams.",HOME,'Portfolio'],["Hiring plans co-owned with the C-suite, with headcount set against revenue and runway.",HOME+'#principles','Portfolio']]},
+  ev:[["18+ years in talent acquisition, 8+ years leading teams.",HOME,'Career summary'],["Hiring plans co-owned with the C-suite, with headcount set against revenue and runway.",HOME+'#principles','How I set hiring plans']]},
  {c:"Recruiting operations: process, ATS, scorecards and reporting",w:25,top:"Builds one documented process on the ATS with shared scorecards, stages and dashboards that every team uses.",
-  ev:[["First talent leader after Series A: built recruiting from scratch into a documented, repeatable process as headcount doubled, from about 70 to 145 employees.",WF,'AI workflow'],["Ran change for 60+ leaders and managers while consolidating two ATS platforms into one.",HOME+'#mandates','Portfolio']]},
+  ev:[["First talent leader after Series A: built recruiting from scratch into a documented, repeatable process as headcount doubled, from about 70 to 145 employees.",WF,'Results'],["Ran change for 60+ leaders and managers while consolidating two ATS platforms into one.",HOME+'#mandates','The ATS consolidation']]},
  {c:"AI in recruiting with fairness and privacy guardrails",w:20,top:"Builds AI tools the team uses every day, sets the rules for using them, and checks results for accuracy and fairness before anything reaches a candidate.",
-  ev:[["Designed eleven AI assistants for recruiting, with a person approving every output before a candidate or leader sees it.",WF,'AI workflow'],["30% less outreach time and 20% faster time to hire.",WF,'AI workflow']]},
+  ev:[["Designed eleven AI assistants for recruiting, with a person approving every output before a candidate or leader sees it.",WF,'The eleven assistants'],["30% less outreach time and 20% faster time to hire.",WF,'Results']]},
  {c:"Leading recruiters and hiring across regions",w:15,top:"Leads and grows a recruiting team, hires across more than one country, and still runs senior searches as a player-coach.",
-  ev:[["Led teams of up to 12 and hired across the US, Canada, Mexico, Latin America, Europe including Romania, and India.",null,null],["Executive searches, including an SVP Customer Success and a Sr. Director of Data Engineering.",HOME+'#mandates','Portfolio']]},
+  ev:[["Led teams of up to 12 and hired across the US, Canada, Mexico, Latin America, Europe including Romania, and India.",null,null],["Executive searches, including an SVP Customer Success and a Sr. Director of Data Engineering.",HOME+'#mandates','Executive searches']]},
  {c:"Employer brand, careers site and candidate experience",w:20,top:"Launches a careers site and employer brand with results to show, and sets candidate experience standards that are measured.",
-  ev:[["Personal calls to finalists, timely updates and feedback, so every candidate feels respected.",WF,'AI workflow'],["Start the careers site from the scorecards, so every role page shows the stages and what great looks like. Tell the employer story through real STARLIMS people, including those who moved from lab or pharma roles into software. Measure it with applicant quality and candidate survey scores, not just traffic.","proposed",null]]}
+  ev:[["Personal calls to finalists, timely updates and feedback, so every candidate feels respected.",WF,'Candidate care'],["Start the careers site from the scorecards, so every role page shows the stages and what great looks like. Tell the employer story through real STARLIMS people, including those who moved from lab or pharma roles into software. Measure it with applicant quality and candidate survey scores, not just traffic.","proposed",null]]}
 ];
 
-if(LIVE_URL) $$('a.live').forEach(a=>{a.href=LIVE_URL;a.hidden=false;});
-const liveBtn=t=>LIVE_URL?`<a class="btn" href="${esc(LIVE_URL)}" target="_blank" rel="noopener">${t}</a>`:'';
 
 /* ---------- reveal, highlight, nav, counters ---------- */
 $$('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=Math.min(i,4)*80+'ms';});
@@ -791,9 +789,13 @@ const links=$$('.pills a');
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>{if(a.hash==='#'+e.target.id){a.setAttribute('aria-current','true');const s=a.parentElement;s.scrollTo({left:a.offsetLeft-s.clientWidth/2+a.offsetWidth/2,behavior:RM?'auto':'smooth'});}else a.removeAttribute('aria-current');});}),{rootMargin:'-40% 0px -55% 0px'});
 links.forEach(a=>{const t=$(a.hash);if(t&&!t.hidden)nio.observe(t);});
 const cnts=$$('.cnt');
-if(!RM) cnts.forEach(c=>c.textContent=c.dataset.from);
+/* Final values live in the HTML. Count up only when the reader scrolls into the section;
+   skip it on load and after a jump link, so nobody lands on low numbers. */
+const T0=performance.now();let jumped=-1e9;
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))jumped=performance.now();});
 function count(){
- if(RM) return;
+ const now=performance.now();
+ if(RM||location.hash||now-T0<1500||now-jumped<1500) return;
  const t0=performance.now(),dur=1100;
  const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);cnts.forEach(c=>{const a=+c.dataset.from,b=+c.dataset.to;c.textContent=Math.round(a+(b-a)*e);});if(p<1)requestAnimationFrame(tick);};
  requestAnimationFrame(tick);
@@ -830,7 +832,9 @@ const STEPS=[
 ];
 const WAIT='<p class="wait">Waiting for the draft.</p>';
 const SKEL='<div aria-hidden="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
-let drafted=false,busy=false,approved={};
+let drafted=false,busy=false,approved={},quiet=false;
+/* Each role keeps its own progress in both demos, so switching tabs never wipes it. */
+const STATE={};Object.keys(ROLES).forEach(k=>STATE[k]={jd:ROLES[k].jd,drafted:false,approved:{},plan:'',pa:'',fb:false});
 $('#rail').innerHTML=STEPS.map(s=>`<li>${s.short}</li>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<article class="step" id="st-${s.id}"><header><span class="num" aria-hidden="true">${i+1}</span><div class="ttl"><h3>${s.t}</h3><p class="tag">${s.tag}</p></div><button type="button" class="appr" data-id="${s.id}" aria-pressed="false" aria-label="Approve: ${s.t}" disabled>${CHECK}<span>Approve</span></button></header><div class="sb">${WAIT}</div></article>`).join('');
 const st=$('#status');
@@ -847,8 +851,8 @@ function update(){
  $('#expBody').inert=!ready;
  $('#copy').disabled=!ready;
  $('#expTag').textContent=ready?'Unlocked. Edit if needed, then copy into Ashby.':'Unlocks when all six steps are approved';
- if(ready&&!was){$('#plan').value=buildPlan(R.d);$('#unlockMsg').textContent='All six steps approved. The Ashby-ready plan is unlocked.';}
- if(!ready){$('#copyMsg').textContent='';if(was)$('#unlockMsg').textContent='The plan is locked again until all six steps are approved.';}
+ if(ready&&!was){$('#plan').value=buildPlan(R.d);if(!quiet)$('#unlockMsg').textContent='All six steps approved. The Ashby-ready plan is unlocked.';}
+ if(!ready){$('#copyMsg').textContent='';if(was&&!quiet)$('#unlockMsg').textContent='The plan is locked again until all six steps are approved.';}
 }
 function buildPlan(d){
  const L=[`Interview plan: ${d.role}`,'','Scorecard'];
@@ -863,7 +867,7 @@ async function draft(){
  const jd=$('#jd').value;
  if(!norm(jd)){st.textContent='Paste a job description first, or load the example.';return;}
  if(norm(jd)!==norm(R.jd)){
-  st.innerHTML=`This guided demo drafts the example roles only. ${LIVE_URL?`<a href="${esc(LIVE_URL)}" target="_blank" rel="noopener">Try your own job description live in Claude</a>, or `:''}<button type="button" data-load>load the example</button>.`;
+  st.innerHTML=`This guided demo drafts the example roles only. <button type="button" data-load>Load the example</button>.`;
   return;
  }
  busy=true;drafted=false;
@@ -929,16 +933,34 @@ $('#pRun').addEventListener('click',()=>{
  const a=$('#pa').value;
  if(!norm(a)){pSt.textContent='Write an answer first, or show the example.';return;}
  if(norm(a)===norm(R.ans)){showFb(R.fb);return;}
- pOut.innerHTML=`<div class="alert"><b>Live feedback runs in the Claude version.</b><p>This page is a guided demo, so it scores the example answer only. Your answer stays in your browser and is not sent anywhere.</p><div class="row">${liveBtn('Try it live in Claude')}<button type="button" class="btn gh" data-ex>Load the example</button></div></div>`;
- pOut.hidden=false;pSt.textContent='Live feedback runs in the Claude version.';
+ pOut.innerHTML=`<div class="alert"><b>This is a demo with example feedback. Press Show the example to see the coaching a candidate would get.</b><p>Your answer stays in your browser and is not sent anywhere.</p><div class="row"><button type="button" class="btn gh" data-ex>Show the example</button></div></div>`;
+ pOut.hidden=false;pSt.textContent='This is a demo with example feedback.';
 });
 pOut.addEventListener('click',e=>{if(e.target.closest('[data-ex]'))showExample();});
 
+let inited=false;
+function saveRole(){
+ STATE[RK]={jd:$('#jd').value,drafted,approved:{...approved},plan:$('#plan').value,pa:$('#pa').value,fb:!pOut.hidden&&!!pOut.querySelector('.fb-h')};
+}
+function restoreRole(){
+ const S=STATE[RK];
+ $('#jd').value=S.jd;drafted=S.drafted;approved={...S.approved};
+ STEPS.forEach(s=>{const c=$('#st-'+s.id),b=c.querySelector('.appr'),sb=c.querySelector('.sb'),on=drafted&&!!approved[s.id];
+  sb.innerHTML=drafted?`<div>${s.body(R.d)}</div>`:WAIT;
+  if(drafted&&s.id==='score') sb.querySelectorAll('.bar i').forEach(x=>x.style.width=x.dataset.w+'%');
+  b.disabled=!drafted;b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Approved':'Approve';c.classList.toggle('ok',on);});
+ quiet=true;update();quiet=false;$('#unlockMsg').textContent='';
+ if(drafted&&STEPS.every(x=>approved[x.id])) $('#plan').value=S.plan||buildPlan(R.d);
+ $('#outTitle').textContent=drafted?'Draft ready':'Search kit';st.textContent='';$('#copyMsg').textContent='';
+ $('#pa').value=S.pa;pOut.hidden=true;pSt.textContent='';$('#pEx').disabled=false;$('#pRun').disabled=false;
+ if(S.fb) showFb(R.fb);
+}
 function setRole(k){
  if(!ROLES[k]) return;
+ if(inited){if(k===RK)return;saveRole();}
  RK=k;R=ROLES[k];typing++;
  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===k)));
- $$('.srcLine').forEach(s=>s.innerHTML=`<a href="${esc(R.url)}" target="_blank" rel="noopener">Source: STARLIMS ${esc(R.tab)} posting</a>. ${esc(DISC)}`);
+ $$('.srcLine').forEach(s=>s.innerHTML=`<a href="${esc(R.url)}" target="_blank" rel="noopener">Source: STARLIMS ${esc(R.tab)} posting</a>.${s.closest('#recruiter')?' '+esc(DISC):''}`);
  const chips=R.d.scorecard.map(x=>`<li class="chip">${esc(x.c)}<span>${esc(x.w)}%</span></li>`).join('');
  $$('.chipsSame').forEach(u=>u.innerHTML=chips);
  const co=$('#agentCallout');co.hidden=!R.callout;co.querySelector('span').textContent=R.callout||'';
@@ -947,8 +969,7 @@ function setRole(k){
  $('#pStages').innerHTML=d.interview.map(s=>{const[n,du]=stage(s.s);return `<li><b>${esc(n)}</b><span>${esc(du)}${du?' · ':''}${s.q.length} ${s.q.length>1?'questions':'question'}</span></li>`;}).join('');
  $('#pGreat').innerHTML=d.scorecard.map(x=>{const r=rubric(x.r),l3=r.find(z=>z[0]==='3'),l4=r.find(z=>z[0]==='4');return `<li><b>${esc(x.c)}</b>${esc(l3?l3[1]:'')}${l4?esc('; at the top level, '+l4[1]):''}</li>`;}).join('');
  $('#pq').innerHTML=QS.map((q,i)=>`<option value="${i}">${esc(q[0])}: ${esc(q[1])}</option>`).join('');
- $('#pa').value='';pOut.hidden=true;pSt.textContent='';$('#pEx').disabled=false;$('#pRun').disabled=false;
- loadExample(false);
+ restoreRole();inited=true;
 }
 
 /* ---------- the scorecard I'd use to hire me ---------- */
