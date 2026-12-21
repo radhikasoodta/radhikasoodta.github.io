@@ -479,6 +479,21 @@ a.sup:hover{text-decoration:underline}
 .hero-cta .hint{margin:0}
 .rlab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 #hire-scorecard>.wrap>.hint{margin-top:10px}
+
+.rolebar{padding:clamp(20px,3vw,32px) 0 0}
+.rolebar .roles-row{margin:0}
+.act .rolebar+.band{padding-top:clamp(24px,3vw,40px)}
+.acts{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex:none}
+.step header .acts .appr{margin-left:0}
+.appr[aria-disabled="true"]{cursor:default}
+.appr[aria-pressed="true"] svg{display:none}
+.undo,.linkbtn{background:none;border:0;padding:8px 4px;min-height:40px;font:700 13px var(--sans);color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.undo:hover,.linkbtn:hover{color:var(--ink)}
+#nextHint{margin-top:10px;font-weight:700}
+.score{margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.score p{margin:0;font-size:16px;flex:1 1 260px}
+.score p b{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 2px}
+@media (max-width:560px){.step header .acts{margin-left:44px}}
 </style>
 </head>
 <body>
@@ -498,7 +513,7 @@ a.sup:hover{text-decoration:underline}
     <div class="row hero-cta"><a class="btn" href="#how-it-works">Try the demo</a><span class="hint">About two minutes. Everything runs in this page.</span></div>
     <div class="me">
      <img src="../radhika.jpg" alt="Radhika Sood" width="60" height="60">
-     <p><strong>Radhika Sood, Talent Acquisition Leader</strong><a href="https://radhikasoodta.github.io/">radhikasoodta.github.io</a> · <a href="https://radhikasoodta.github.io/ai-workflow/">How my AI recruiting workflow works</a></p>
+     <p><strong>Radhika Sood, Talent Acquisition Leader</strong></p>
     </div>
    </div>
    <figure class="viz" id="vizFig">
@@ -557,13 +572,13 @@ a.sup:hover{text-decoration:underline}
 
 <div class="act act2" id="how-it-works">
 <header class="acth" aria-labelledby="act2-t"><div class="wrap"><span class="actn">Act 2</span><div><h2 class="actt" id="act2-t">How the idea works</h2><p class="lead">One scorecard per role. The recruiter builds and approves it, and the candidate prepares from it. Try both sides below. I built this for the page from public STARLIMS postings.</p></div></div></header>
+<div class="rolebar"><div class="wrap"><div class="roles-row"><span class="rlab" id="rlab">Example role</span><div class="roles" role="group" aria-labelledby="rlab"></div><p class="disc"><span class="srcLine"></span></p></div></div></div>
 <section class="band" id="recruiter" aria-labelledby="h-rec">
  <div class="wrap">
   <div class="sh">
    <div class="rv"><p class="kick">Step 1 · Recruiter side</p><h2 id="h-rec">Req Copilot</h2><p class="lead">Every role starts here, with the scorecard. AI drafts, a recruiter approves every step, and nothing goes to Ashby until all six are approved.</p></div>
   </div>
-  <div class="roles-row rv"><span class="rlab" aria-hidden="true">Example role</span><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
-  <div class="rq" style="margin-top:12px">
+  <div class="rq">
    <div class="panel">
     <p class="demo">Guided demo with an example role</p>
     <p class="hint"><b>Try it:</b> press Draft my search, then approve each of the six steps. The Ashby plan unlocks when all six are approved.</p>
@@ -592,7 +607,7 @@ a.sup:hover{text-decoration:underline}
       <p id="copyMsg" class="note" aria-live="polite" style="margin-top:8px"></p>
      </div></div>
     </section>
-    <p id="unlockMsg" class="vh" aria-live="polite"></p>
+    <p class="note" id="nextHint" hidden>Now see what the candidate gets, just below.</p>
    </div>
   </div>
   <div class="incharge rv"><h3 class="ich">How it keeps recruiters in charge</h3>
@@ -621,7 +636,6 @@ a.sup:hover{text-decoration:underline}
   <div class="sh">
    <div class="rv"><p class="kick">Step 2 · Candidate side</p><h2 id="h-cand">Interview Prep Coach</h2><p class="lead">The scorecard the recruiter approved becomes the candidate's prep guide: every stage, what each interviewer looks for, and a place to practice with feedback against the same rubric. Every candidate gets the same head start, and interviews get better.</p></div>
   </div>
-  <div class="roles-row rv"><span class="rlab" aria-hidden="true">Example role</span><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
   <div class="cd">
    <div class="panel rv">
     <p class="kick">Preparing for</p>
@@ -667,6 +681,7 @@ a.sup:hover{text-decoration:underline}
   <p class="disc rv">Built from the public <a href="https://starlims.applytojob.com/apply/KhefVxpDJd/Head-Of-Talent-Acquisition" target="_blank" rel="noopener">Head of Talent Acquisition posting</a>. Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.</p>
   <p class="hint rv"><b>Your call:</b> rate each line from 1 to 4, where 4 matches what great looks like. Nothing is saved or sent.</p>
   <div class="hs" id="hsCards"></div>
+  <div class="score" id="hsScore" hidden><p id="hsScoreT" aria-live="polite"></p><a class="btn" href="#talk" id="hsTalk" hidden>Let's talk</a><button type="button" class="linkbtn" id="hsClear">Clear my ratings</button></div>
   <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>I've hired across the US, Canada, Mexico, Latin America, Europe and India, but not for LIMS and lab informatics roles. In my first weeks I'd sit with your implementation, product and engineering leads to learn what great looks like for those roles before I change how we hire for them.</p></div>
  </div>
 </section>
@@ -811,7 +826,7 @@ function count(){
  requestAnimationFrame(tick);
 }
 async function copyText(text,msg,ok,el){
- try{await navigator.clipboard.writeText(text);msg.textContent=ok||'Copied.';}
+ try{await navigator.clipboard.writeText(text);msg.textContent=ok||'Copied.';return true;}
  catch(e){
   if(el){if(el.select){el.focus();el.select();}else{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}}
   msg.textContent='Copy is blocked in this browser. The text is selected: press Ctrl+C or Cmd+C.';
@@ -846,11 +861,18 @@ let drafted=false,busy=false,approved={},quiet=false;
 /* Each role keeps its own progress in both demos, so switching tabs never wipes it. */
 const STATE={};Object.keys(ROLES).forEach(k=>STATE[k]={jd:ROLES[k].jd,drafted:false,approved:{},plan:'',pa:'',fb:false});
 $('#rail').innerHTML=STEPS.map(s=>`<li>${s.short}</li>`).join('');
-$('#steps').innerHTML=STEPS.map((s,i)=>`<article class="step" id="st-${s.id}"><header><span class="num" aria-hidden="true">${i+1}</span><div class="ttl"><h3>${s.t}</h3><p class="tag">${s.tag}</p></div><button type="button" class="appr" data-id="${s.id}" aria-pressed="false" aria-label="Approve: ${s.t}" disabled>${CHECK}<span>Approve</span></button></header><div class="sb">${WAIT}</div></article>`).join('');
+$('#steps').innerHTML=STEPS.map((s,i)=>`<article class="step" id="st-${s.id}"><header><span class="num" aria-hidden="true">${i+1}</span><div class="ttl"><h3>${s.t}</h3><p class="tag">${s.tag}</p></div><span class="acts"><button type="button" class="undo" data-undo="${s.id}" aria-label="Undo approval: ${s.t}" hidden>Undo</button><button type="button" class="appr" data-id="${s.id}" aria-pressed="false" aria-label="Approve: ${s.t}" disabled>${CHECK}<span>Approve</span></button></span></header><div class="sb">${WAIT}</div></article>`).join('');
 const st=$('#status');
+function setStep(id,on){
+ const c=$('#st-'+id),b=c.querySelector('.appr'),t=STEPS.find(x=>x.id===id).t;
+ b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-disabled',String(on));
+ b.querySelector('span').textContent=on?'Approved \u2713':'Approve';
+ b.setAttribute('aria-label',on?'Approved: '+t:'Approve: '+t);
+ c.querySelector('.undo').hidden=!on;c.classList.toggle('ok',on);
+}
 function clearSteps(body){
  approved={};
- STEPS.forEach(s=>{const c=$('#st-'+s.id),b=c.querySelector('.appr');c.classList.remove('ok');b.disabled=true;b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Approve';c.querySelector('.sb').innerHTML=body;});
+ STEPS.forEach(s=>{const c=$('#st-'+s.id);c.querySelector('.appr').disabled=true;setStep(s.id,false);c.querySelector('.sb').innerHTML=body;});
 }
 function update(){
  const n=STEPS.filter(s=>approved[s.id]).length;
@@ -861,9 +883,10 @@ function update(){
  $('#expBody').inert=!ready;
  $('#copy').disabled=!ready;
  $('#expTag').textContent=ready?'Unlocked. Edit if needed, then copy into Ashby.':'Unlocks when all six steps are approved';
- if(ready&&!was){$('#plan').value=buildPlan(R.d);if(!quiet){$('#unlockMsg').textContent='All six steps approved. The Ashby-ready plan is unlocked.';st.textContent='All six approved. The Ashby plan is unlocked below the steps.';setTimeout(()=>$('#exp').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),150);}}
+ if(ready&&!was){$('#plan').value=buildPlan(R.d);if(!quiet){st.textContent='All six approved. The Ashby plan is unlocked below the steps.';setTimeout(()=>$('#exp').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),150);}}
  $('#reset').hidden=!drafted||busy;
- if(!ready){$('#copyMsg').textContent='';if(was&&!quiet)$('#unlockMsg').textContent='The plan is locked again until all six steps are approved.';}
+ if(!ready){$('#copyMsg').textContent='';if(was&&!quiet)st.textContent='The plan is locked again until all six steps are approved.';}
+ $('#nextHint').hidden=!ready;
 }
 function buildPlan(d){
  const L=[`Interview plan: ${d.role}`,'','Scorecard'];
@@ -911,14 +934,13 @@ st.addEventListener('click',e=>{if(e.target.closest('[data-load]'))loadExample()
 $('#steps').addEventListener('click',e=>{
  const c=e.target.closest('.cpy');
  if(c){copyText($('#'+c.dataset.src).textContent,$('#boolMsg'),'Search string copied.',$('#'+c.dataset.src));return;}
+ const u=e.target.closest('.undo');
+ if(u){approved[u.dataset.undo]=false;setStep(u.dataset.undo,false);update();$('#st-'+u.dataset.undo+' .appr').focus();return;}
  const b=e.target.closest('.appr');
- if(!b||b.disabled) return;
- const id=b.dataset.id,on=!approved[id];approved[id]=on;
- b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Approved':'Approve';
- b.closest('.step').classList.toggle('ok',on);
- update();
+ if(!b||b.disabled||approved[b.dataset.id]) return;
+ approved[b.dataset.id]=true;setStep(b.dataset.id,true);update();
 });
-$('#copy').addEventListener('click',()=>copyText($('#plan').value,$('#copyMsg'),'Copied. Paste it into your Ashby interview plan.',$('#plan')));
+let copyT;$('#copy').addEventListener('click',async()=>{const b=$('#copy');if(await copyText($('#plan').value,$('#copyMsg'),'Copied. Paste it into your Ashby interview plan.',$('#plan'))){b.textContent='Copied';clearTimeout(copyT);copyT=setTimeout(()=>b.textContent='Copy plan',2000);}});
 
 /* ---------- candidate side ---------- */
 const pOut=$('#pOut'),pSt=$('#pStatus');
@@ -959,8 +981,8 @@ function restoreRole(){
  STEPS.forEach(s=>{const c=$('#st-'+s.id),b=c.querySelector('.appr'),sb=c.querySelector('.sb'),on=drafted&&!!approved[s.id];
   sb.innerHTML=drafted?`<div>${s.body(R.d)}</div>`:WAIT;
   if(drafted&&s.id==='score') sb.querySelectorAll('.bar i').forEach(x=>x.style.width=x.dataset.w+'%');
-  b.disabled=!drafted;b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Approved':'Approve';c.classList.toggle('ok',on);});
- quiet=true;update();quiet=false;$('#unlockMsg').textContent='';
+  b.disabled=!drafted;setStep(s.id,on);});
+ quiet=true;update();quiet=false;
  if(drafted&&STEPS.every(x=>approved[x.id])) $('#plan').value=S.plan||buildPlan(R.d);
  $('#outTitle').textContent=drafted?'Draft ready':'Search kit';st.textContent='';$('#copyMsg').textContent='';
  $('#pa').value=S.pa;pOut.hidden=true;pSt.textContent='';$('#pEx').disabled=false;$('#pRun').disabled=false;
@@ -971,7 +993,7 @@ function setRole(k){
  if(inited){if(k===RK)return;saveRole();}
  RK=k;R=ROLES[k];typing++;
  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===k)));
- $$('.srcLine').forEach(s=>s.innerHTML=`<a href="${esc(R.url)}" target="_blank" rel="noopener">Source: STARLIMS ${esc(R.tab)} posting</a>.${s.closest('#recruiter')?' '+esc(DISC):''}`);
+ $$('.srcLine').forEach(s=>s.innerHTML=`<a href="${esc(R.url)}" target="_blank" rel="noopener">Source: STARLIMS ${esc(R.tab)} posting</a>. ${esc(DISC)}`);
  const chips=R.d.scorecard.map(x=>`<li class="chip">${esc(x.c)}<span>${esc(x.w)}%</span></li>`).join('');
  $$('.chipsSame').forEach(u=>u.innerHTML=chips);
  const co=$('#agentCallout');co.hidden=!R.callout;co.querySelector('span').textContent=R.callout||'';
@@ -986,11 +1008,19 @@ function setRole(k){
 /* ---------- the scorecard I'd use to hire me ---------- */
 (()=>{
  const m=Math.max(...HIRE.map(x=>x.w));
- $('#hsCards').innerHTML=HIRE.map((x,i)=>`<article class="rv"><div class="sc-c"><b>${esc(x.c)}</b><span class="wt"><span class="bar" aria-hidden="true"><i data-w="${Math.round(x.w/m*100)}"></i></span><span class="pct">${x.w}%</span></span></div><h4>What great looks like</h4><p>${esc(x.top)}</p><h4>My evidence</h4><ul class="ev">${x.ev.map(([t,u,l])=>u==='proposed'?`<li class="pli"><span class="ptag">How I'd approach it (proposed)</span>${esc(t)}</li>`:`<li>${esc(t)}${u?` <a href="${u}">${esc(l)}</a>`:''}</li>`).join('')}</ul><div class="yc"><span id="yc${i}">Your call, Kelly</span><div class="dots" role="radiogroup" aria-labelledby="yc${i}">${[1,2,3,4].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} of 4 for ${esc(x.c)}" data-n="${n}">${n}</button>`).join('')}</div></div></article>`).join('');
+ $('#hsCards').innerHTML=HIRE.map((x,i)=>`<article class="rv"><div class="sc-c"><b>${esc(x.c)}</b><span class="wt"><span class="bar" aria-hidden="true"><i data-w="${Math.round(x.w/m*100)}"></i></span><span class="pct">${x.w}%</span></span></div><h4>What great looks like</h4><p>${esc(x.top)}</p><h4>My evidence</h4><ul class="ev">${x.ev.map(([t,u,l])=>u==='proposed'?`<li class="pli"><span class="ptag">How I'd approach it (proposed)</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`).join('')}</ul><div class="yc"><span id="yc${i}">Your call, Kelly</span><div class="dots" role="radiogroup" aria-labelledby="yc${i}" data-i="${i}">${[1,2,3,4].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} of 4 for ${esc(x.c)}" data-n="${n}">${n}</button>`).join('')}</div></div></article>`).join('');
  const bars=$$('#hsCards .bar i');
  const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bars.forEach(b=>b.style.width=b.dataset.w+'%');bio.disconnect();}}),{threshold:.1});
  bio.observe($('#hsCards'));
- $('#hsCards').addEventListener('click',e=>{const b=e.target.closest('.dots button');if(!b)return;const g=b.parentElement,n=+b.dataset.n,cur=g.dataset.v==n;g.dataset.v=cur?'':n;[...g.children].forEach(x=>{const on=!cur&&+x.dataset.n<=n;x.classList.toggle('f',on);x.setAttribute('aria-checked',String(!cur&&+x.dataset.n===n));});});
+ $('#hsCards').addEventListener('click',e=>{const b=e.target.closest('.dots button');if(!b)return;const g=b.parentElement,n=+b.dataset.n,cur=g.dataset.v==n;g.dataset.v=cur?'':n;[...g.children].forEach(x=>{const on=!cur&&+x.dataset.n<=n;x.classList.toggle('f',on);x.setAttribute('aria-checked',String(!cur&&+x.dataset.n===n));});score();});
+ function score(){
+  const r=$$('#hsCards .dots').map(d=>+d.dataset.v||0),rated=r.filter(Boolean).length;
+  $('#hsScore').hidden=!rated;$('#hsTalk').hidden=rated<HIRE.length;
+  if(!rated){$('#hsScoreT').textContent='';return;}
+  let sw=0,sv=0;r.forEach((v,i)=>{if(v){sw+=HIRE[i].w;sv+=HIRE[i].w*v;}});
+  $('#hsScoreT').innerHTML=`Your weighted score: <b>${(sv/sw).toFixed(1)} of 4</b> (${rated} of ${HIRE.length} lines rated)`;
+ }
+ $('#hsClear').addEventListener('click',()=>{$$('#hsCards .dots').forEach(d=>{d.dataset.v='';[...d.children].forEach(x=>{x.classList.remove('f');x.setAttribute('aria-checked','false');});});score();$('#hsCards .dots button').focus();});
  $('#gapCard').hidden=!SHOW_GAP;
 })();
 
