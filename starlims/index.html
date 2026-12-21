@@ -472,6 +472,13 @@ a.sup:hover{text-decoration:underline}
 .tf .code{margin-top:16px}
 .tf-key{font-size:12px;color:var(--mute)}
 @media (max-width:560px){.tfh{grid-template-columns:auto minmax(0,1fr)}.tfs{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.tfs span{display:inline}}
+
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px;line-height:1.5}
+.hint b{color:var(--ink)}
+.hero-cta{margin-top:20px;gap:12px 16px}
+.hero-cta .hint{margin:0}
+.rlab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#hire-scorecard>.wrap>.hint{margin-top:10px}
 </style>
 </head>
 <body>
@@ -488,6 +495,7 @@ a.sup:hover{text-decoration:underline}
     <h1>One scorecard. <span class="hl">Two experiences.</span></h1>
     <p class="lead">Kelly, you asked how much of the traditional playbook I'd keep. Here's my answer, and something I built to show it: every candidate gets the same interview prep, built from the scorecard the recruiter approved.</p>
     <p class="arc">My answer, how the idea works, and the same idea scoring the role I'm applying for.</p>
+    <div class="row hero-cta"><a class="btn" href="#how-it-works">Try the demo</a><span class="hint">About two minutes. Everything runs in this page.</span></div>
     <div class="me">
      <img src="../radhika.jpg" alt="Radhika Sood" width="60" height="60">
      <p><strong>Radhika Sood, Talent Acquisition Leader</strong><a href="https://radhikasoodta.github.io/">radhikasoodta.github.io</a> · <a href="https://radhikasoodta.github.io/ai-workflow/">How my AI recruiting workflow works</a></p>
@@ -554,15 +562,16 @@ a.sup:hover{text-decoration:underline}
   <div class="sh">
    <div class="rv"><p class="kick">Step 1 · Recruiter side</p><h2 id="h-rec">Req Copilot</h2><p class="lead">Every role starts here, with the scorecard. AI drafts, a recruiter approves every step, and nothing goes to Ashby until all six are approved.</p></div>
   </div>
-  <div class="roles-row rv"><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
+  <div class="roles-row rv"><span class="rlab" aria-hidden="true">Example role</span><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
   <div class="rq" style="margin-top:12px">
    <div class="panel">
     <p class="demo">Guided demo with an example role</p>
-    <label class="lbl" for="jd">Job description</label>
-    <textarea id="jd" spellcheck="false"></textarea>
+    <p class="hint"><b>Try it:</b> press Draft my search, then approve each of the six steps. The Ashby plan unlocks when all six are approved.</p>
+    <label class="lbl" for="jd">Example job description</label>
+    <textarea id="jd" spellcheck="false" readonly></textarea>
     <div class="row" style="margin-top:12px">
      <button type="button" class="btn" id="run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Draft my search</button>
-     <button type="button" class="btn gh" id="reset">Load the example</button>
+     <button type="button" class="btn gh" id="reset" hidden>Start over</button>
     </div>
     <p id="status" class="status" aria-live="polite"></p>
     <p class="note">The job description is summarized in my own words from the public posting.</p>
@@ -612,7 +621,7 @@ a.sup:hover{text-decoration:underline}
   <div class="sh">
    <div class="rv"><p class="kick">Step 2 · Candidate side</p><h2 id="h-cand">Interview Prep Coach</h2><p class="lead">The scorecard the recruiter approved becomes the candidate's prep guide: every stage, what each interviewer looks for, and a place to practice with feedback against the same rubric. Every candidate gets the same head start, and interviews get better.</p></div>
   </div>
-  <div class="roles-row rv"><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
+  <div class="roles-row rv"><span class="rlab" aria-hidden="true">Example role</span><div class="roles" role="group" aria-label="Example role"></div><p class="disc"><span class="srcLine"></span></p></div>
   <div class="cd">
    <div class="panel rv">
     <p class="kick">Preparing for</p>
@@ -624,11 +633,12 @@ a.sup:hover{text-decoration:underline}
     <ul class="great" id="pGreat"></ul>
    </div>
    <div class="panel rv">
+    <p class="hint"><b>Try it:</b> press Show the example to watch a practice answer get coached against the same scorecard.</p>
     <label class="lbl" for="pq">Practice question</label>
     <select id="pq"></select>
     <label class="lbl" for="pa" style="margin-top:16px">Your answer</label>
-    <textarea id="pa" placeholder="Answer as you would in the interview, or press Show the example."></textarea>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="pRun">Get feedback</button><button type="button" class="btn gh" id="pEx">Show the example</button></div>
+    <textarea id="pa" placeholder="Type a practice answer, or press Show the example."></textarea>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="pEx">Show the example</button><button type="button" class="btn gh" id="pRun">Get feedback</button></div>
     <p id="pStatus" class="status" aria-live="polite"></p>
     <div id="pOut" class="fb" hidden></div>
     <p class="coach">Feedback is coaching only. It is never shared with interviewers or used to score candidates.</p>
@@ -655,9 +665,9 @@ a.sup:hover{text-decoration:underline}
    <div class="rv"><p class="kick">The scorecard for this role</p><h2 id="h-hs">The scorecard I'd use to hire me</h2><p class="lead">This is the role I applied for. Here's the scorecard I'd build for it, with my evidence next to each line. The scoring is yours.</p></div>
   </div>
   <p class="disc rv">Built from the public <a href="https://starlims.applytojob.com/apply/KhefVxpDJd/Head-Of-Talent-Acquisition" target="_blank" rel="noopener">Head of Talent Acquisition posting</a>. Concept built from a public STARLIMS job posting. Not affiliated with or endorsed by STARLIMS.</p>
+  <p class="hint rv"><b>Your call:</b> rate each line from 1 to 4, where 4 matches what great looks like. Nothing is saved or sent.</p>
   <div class="hs" id="hsCards"></div>
   <div class="gap rv" id="gapCard"><h3>Where I'd lean on your team first</h3><p>I've hired across the US, Canada, Mexico, Latin America, Europe and India, but not for LIMS and lab informatics roles. In my first weeks I'd sit with your implementation, product and engineering leads to learn what great looks like for those roles before I change how we hire for them.</p></div>
-  <div class="cta rv"><p>If this is worth a conversation, I'd love 20 minutes.</p><a class="btn" href="mailto:radstan@gmail.com">Email radstan@gmail.com</a></div>
  </div>
 </section>
 
@@ -851,7 +861,8 @@ function update(){
  $('#expBody').inert=!ready;
  $('#copy').disabled=!ready;
  $('#expTag').textContent=ready?'Unlocked. Edit if needed, then copy into Ashby.':'Unlocks when all six steps are approved';
- if(ready&&!was){$('#plan').value=buildPlan(R.d);if(!quiet)$('#unlockMsg').textContent='All six steps approved. The Ashby-ready plan is unlocked.';}
+ if(ready&&!was){$('#plan').value=buildPlan(R.d);if(!quiet){$('#unlockMsg').textContent='All six steps approved. The Ashby-ready plan is unlocked.';st.textContent='All six approved. The Ashby plan is unlocked below the steps.';setTimeout(()=>$('#exp').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),150);}}
+ $('#reset').hidden=!drafted||busy;
  if(!ready){$('#copyMsg').textContent='';if(was&&!quiet)$('#unlockMsg').textContent='The plan is locked again until all six steps are approved.';}
 }
 function buildPlan(d){
@@ -886,13 +897,13 @@ async function draft(){
  drafted=true;busy=false;
  $$('.appr').forEach(b=>b.disabled=false);
  $('#run').disabled=false;$('#reset').disabled=false;
- $('#outTitle').textContent='Draft ready';st.textContent='Draft ready. Review and approve each step.';
+ $('#outTitle').textContent='Draft ready';st.textContent='Draft ready. Read each step and press Approve on it.';
  update();
 }
 function loadExample(msg){
  if(busy) return;
  $('#jd').value=R.jd;drafted=false;clearSteps(WAIT);update();
- $('#outTitle').textContent='Search kit';st.textContent=msg===false?'':'Example loaded. Press Draft my search to watch it build.';
+ $('#outTitle').textContent='Search kit';st.textContent=msg===false?'':'Cleared. Press Draft my search to build it again.';
 }
 $('#run').addEventListener('click',draft);
 $('#reset').addEventListener('click',()=>loadExample());
@@ -931,7 +942,7 @@ async function showExample(){
 $('#pEx').addEventListener('click',showExample);
 $('#pRun').addEventListener('click',()=>{
  const a=$('#pa').value;
- if(!norm(a)){pSt.textContent='Write an answer first, or show the example.';return;}
+ if(!norm(a)){pSt.textContent='Type an answer first, or press Show the example.';return;}
  if(norm(a)===norm(R.ans)){showFb(R.fb);return;}
  pOut.innerHTML=`<div class="alert"><b>This is a demo with example feedback. Press Show the example to see the coaching a candidate would get.</b><p>Your answer stays in your browser and is not sent anywhere.</p><div class="row"><button type="button" class="btn gh" data-ex>Show the example</button></div></div>`;
  pOut.hidden=false;pSt.textContent='This is a demo with example feedback.';
